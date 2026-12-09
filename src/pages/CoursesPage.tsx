@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
 import {
-  Breadcrumbs,
+  Badge,
   Button,
   EmptyState,
   SearchField,
@@ -231,28 +231,14 @@ export const CoursesPage: React.FC = () => {
   return (
     <>
       <section className="page-hero">
-        <div className="by-container by-stack" style={{ ['--by-stack-gap' as string]: '18px' }}>
-          <Breadcrumbs
-            items={[
-              {
-                label: 'Home',
-                href: '/',
-                onClick: (e) => {
-                  e.preventDefault();
-                  navigate('/');
-                },
-              },
-              { label: 'Explore Courses' },
-            ]}
-          />
-
+        <div className="by-container">
           <div
             className="by-cluster"
-            style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}
+            style={{ justifyContent: 'space-between', alignItems: 'center', gap: 'var(--by-space-5)' }}
           >
             <div
               className="by-stack"
-              style={{ ['--by-stack-gap' as string]: '10px', maxWidth: '64ch' }}
+              style={{ ['--by-stack-gap' as string]: '10px', maxWidth: '60ch' }}
             >
               <h1 className="by-type-h1">
                 {activeCategoryObj ? `${activeCategoryObj.name} Courses` : 'Course Catalogue'}
@@ -263,6 +249,10 @@ export const CoursesPage: React.FC = () => {
                   : 'Explore free, practical courses across seven disciplines. Search by skill, title, or instructor, and enrol independently at your own pace.'}
               </p>
             </div>
+
+            <Badge variant="lime" size="md">
+              {COURSES.length} Free Courses
+            </Badge>
           </div>
         </div>
       </section>

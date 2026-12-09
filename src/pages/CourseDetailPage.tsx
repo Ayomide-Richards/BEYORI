@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
@@ -129,25 +128,14 @@ export const CourseDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
   return (
     <>
       <section className="page-hero">
-        <div className="by-container by-stack" style={{ ['--by-stack-gap' as string]: '24px' }}>
-          <div>
-            <Button
-              variant="ghost"
-              size="sm"
-              leftIcon={<ArrowLeft size={15} strokeWidth={1.75} />}
-              onClick={() => navigate('/courses')}
-              style={{ marginLeft: '-12px' }}
-            >
-              Back to Course Catalogue
-            </Button>
-          </div>
-
+        <div className="by-container">
           <div className="page-detail-grid page-detail-grid--hero">
-            {/* Main Course Intro */}
+            {/* Main Course Intro & Primary CTA */}
             <div className="by-stack" style={{ ['--by-stack-gap' as string]: '18px' }}>
               <div className="by-cluster">
                 <Badge variant="sage">{course.categoryLabel}</Badge>
                 <Badge variant="neutral">{course.level}</Badge>
+                <Badge variant="lime">Free Access</Badge>
                 {status === 'completed' && (
                   <Badge
                     variant="success"
@@ -177,18 +165,9 @@ export const CourseDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                   {course.modules.length} modules, {totalLessons} lessons
                 </span>
               </div>
-            </div>
 
-            {/* Compact Balanced Enrolment Card (Image + CTA only) */}
-            <aside className="detail-enrol-card">
-              <OptimizedImage
-                src={course.image}
-                alt={course.imageAlt}
-                aspectRatio="16 / 10"
-                priority
-              />
-
-              <div className="detail-enrol-card__body" style={{ padding: 'var(--by-space-5)' }}>
+              {/* Primary Course Enrolment CTA */}
+              <div className="detail-hero-cta">
                 {status === 'completed' ? (
                   <div className="by-stack" style={{ ['--by-stack-gap' as string]: '12px' }}>
                     <div className="page-status-banner page-status-banner--success">
@@ -218,40 +197,38 @@ export const CourseDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
                     </Button>
                   </div>
                 ) : status === 'enrolled' ? (
-                  <div className="by-stack" style={{ ['--by-stack-gap' as string]: '8px' }}>
-                    <Button
-                      variant="accent"
-                      size="lg"
-                      fullWidth
-                      rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
-                      onClick={handleContinueClick}
-                    >
-                      Continue Learning
-                    </Button>
-                  </div>
+                  <Button
+                    variant="accent"
+                    size="lg"
+                    fullWidth
+                    rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
+                    onClick={handleContinueClick}
+                  >
+                    Continue Learning
+                  </Button>
                 ) : (
-                  <div className="by-stack" style={{ ['--by-stack-gap' as string]: '8px' }}>
-                    <Button
-                      variant="primary"
-                      size="lg"
-                      fullWidth
-                      rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
-                      onClick={handleEnrolClick}
-                    >
-                      Enrol for Free
-                    </Button>
-                    <p
-                      className="by-type-caption by-text-muted"
-                      style={{ margin: 0, textAlign: 'center' }}
-                    >
-                      {isAuthenticated
-                        ? 'Enrols you directly in this individual course at no cost.'
-                        : 'Free access · Sign in to enrol and track your progress.'}
-                    </p>
-                  </div>
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    fullWidth
+                    rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
+                    onClick={handleEnrolClick}
+                  >
+                    Enrol for Free
+                  </Button>
                 )}
               </div>
-            </aside>
+            </div>
+
+            {/* Clean Rounded Course Visual */}
+            <div className="detail-hero-media">
+              <OptimizedImage
+                src={course.image}
+                alt={course.imageAlt}
+                aspectRatio="16 / 10"
+                priority
+              />
+            </div>
           </div>
         </div>
       </section>

@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import {
   Badge,
-  Breadcrumbs,
   Button,
   Card,
   CardBody,
@@ -122,87 +121,80 @@ export const PathDetailPage: React.FC<{ slug: string }> = ({ slug }) => {
   return (
     <>
       <section className="page-hero page-hero--dark by-surface-dark" data-surface="dark">
-        <div className="by-container by-stack" style={{ ['--by-stack-gap' as string]: '18px' }}>
-          <Breadcrumbs
-            items={[
-              {
-                label: 'Home',
-                href: '/',
-                onClick: (e) => {
-                  e.preventDefault();
-                  navigate('/');
-                },
-              },
-              {
-                label: 'Learning Paths',
-                href: '/paths',
-                onClick: (e) => {
-                  e.preventDefault();
-                  navigate('/paths');
-                },
-              },
-              { label: path.title },
-            ]}
-          />
+        <div className="by-container">
+          <div className="page-hero__split">
+            <div className="by-stack" style={{ ['--by-stack-gap' as string]: '16px' }}>
+              <div className="by-cluster">
+                <Badge variant="lime">{path.level}</Badge>
+                {pathEnrolled && (
+                  <Badge
+                    variant="success"
+                    icon={<CheckCircle2 size={13} strokeWidth={2} />}
+                  >
+                    Enrolled in Path
+                  </Badge>
+                )}
+                <span className="by-type-small" style={{ color: 'var(--by-text-inverse-muted)' }}>
+                  {orderedEntries.length} courses ({requiredCount} required
+                  {optionalCount > 0 ? `, ${optionalCount} optional` : ''}) ·{' '}
+                  {path.estimatedDuration} total
+                </span>
+              </div>
 
-          <div className="by-cluster">
-            <Badge variant="lime">{path.level}</Badge>
-            {pathEnrolled && (
-              <Badge
-                variant="success"
-                icon={<CheckCircle2 size={13} strokeWidth={2} />}
+              <h1 className="by-type-h1" style={{ maxWidth: '20ch' }}>
+                {path.title}
+              </h1>
+              <p
+                className="by-type-body-lg"
+                style={{ margin: 0, maxWidth: '54ch', color: 'var(--by-text-inverse-muted)' }}
               >
-                Enrolled in Path
-              </Badge>
-            )}
-            <span className="by-type-small" style={{ color: 'var(--by-text-inverse-muted)' }}>
-              {orderedEntries.length} courses ({requiredCount} required
-              {optionalCount > 0 ? `, ${optionalCount} optional` : ''}) · {path.estimatedDuration}
-            </span>
-          </div>
+                {path.description}
+              </p>
 
-          <h1 className="by-type-h1" style={{ maxWidth: '24ch' }}>
-            {path.title}
-          </h1>
-          <p
-            className="by-type-body-lg"
-            style={{ margin: 0, maxWidth: '64ch', color: 'var(--by-text-inverse-muted)' }}
-          >
-            {path.description}
-          </p>
+              <div className="by-cluster" style={{ paddingTop: '6px' }}>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  leftIcon={<ArrowLeft size={16} strokeWidth={1.75} />}
+                  onClick={() => navigate('/paths')}
+                >
+                  All Learning Paths
+                </Button>
+                {pathEnrolled ? (
+                  <Button
+                    variant="accent"
+                    size="lg"
+                    rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
+                    onClick={() => {
+                      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                      document
+                        .getElementById('path-course-sequence')
+                        ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+                    }}
+                  >
+                    Choose Courses Below
+                  </Button>
+                ) : (
+                  <Button
+                    variant="accent"
+                    size="lg"
+                    onClick={handleEnrolPath}
+                  >
+                    Enrol in This Path
+                  </Button>
+                )}
+              </div>
+            </div>
 
-          <div className="by-cluster" style={{ paddingTop: '6px' }}>
-            {pathEnrolled ? (
-              <Button
-                variant="accent"
-                size="lg"
-                rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
-                onClick={() => {
-                  document
-                    .getElementById('path-course-sequence')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                Choose Courses Below
-              </Button>
-            ) : (
-              <Button
-                variant="accent"
-                size="lg"
-                rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
-                onClick={handleEnrolPath}
-              >
-                Enrol in Path for Free
-              </Button>
-            )}
-            <Button
-              variant="secondary"
-              size="lg"
-              leftIcon={<ArrowLeft size={16} strokeWidth={1.75} />}
-              onClick={() => navigate('/paths')}
-            >
-              All Learning Paths
-            </Button>
+            <div className="page-hero__media">
+              <img
+                src="/images/path-detail-illustration.png"
+                alt="Interactive software windows and structured learning tools illustration"
+                className="page-hero__illustration page-hero__illustration--compact"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </section>

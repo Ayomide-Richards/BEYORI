@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Badge, Breadcrumbs, Button, Card, CardBody } from '../design-system';
+import { Button, Card, CardBody } from '../design-system';
 import { useRouter } from '../router/Router';
 import './Pages.css';
 
@@ -10,24 +10,29 @@ export const AboutPage: React.FC = () => {
   return (
     <>
       <section className="page-hero">
-        <div className="by-container by-stack" style={{ ['--by-stack-gap' as string]: '16px' }}>
-          <Breadcrumbs
-            items={[
-              { label: 'Home', href: '/', onClick: (e) => { e.preventDefault(); navigate('/'); } },
-              { label: 'About BEYORI' },
-            ]}
-          />
-          <Badge variant="lime" style={{ width: 'fit-content' }}>
-            Continuous Becoming
-          </Badge>
-          <h1 className="by-type-h1" style={{ maxWidth: '24ch' }}>
-            Learning built around what you are capable of becoming.
-          </h1>
-          <p className="by-type-body-lg by-text-muted" style={{ margin: 0, maxWidth: '64ch' }}>
-            BEYORI is a free digital learning and skills development platform designed for
-            university students, young people, and working professionals who want practical,
-            structured progress without financial barriers.
-          </p>
+        <div className="by-container">
+          <div className="page-hero__split">
+            <div className="by-stack" style={{ ['--by-stack-gap' as string]: '16px' }}>
+              <h1 className="by-type-h1" style={{ maxWidth: '20ch' }}>
+                Learning built around what you are capable of becoming.
+              </h1>
+              <p className="by-type-body-lg by-text-muted" style={{ margin: 0, maxWidth: '54ch' }}>
+                BEYORI is a free digital learning and skills development platform designed for
+                university students, young people, and working professionals who want practical,
+                structured progress without financial barriers.
+              </p>
+            </div>
+
+            <div className="page-hero__media">
+              <img
+                src="/images/about-hero.png"
+                alt="Diverse university learners collaborating together around a laptop"
+                className="page-hero__photo"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -75,6 +80,9 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="by-cluster">
+            <Button variant="secondary" size="lg" onClick={() => navigate('/paths')}>
+              Browse Learning Paths
+            </Button>
             <Button
               variant="primary"
               size="lg"
@@ -82,9 +90,6 @@ export const AboutPage: React.FC = () => {
               onClick={() => navigate('/courses')}
             >
               Explore Learning
-            </Button>
-            <Button variant="secondary" size="lg" onClick={() => navigate('/paths')}>
-              Browse Learning Paths
             </Button>
           </div>
         </div>

@@ -227,11 +227,6 @@ export const SiteFooter: React.FC = () => {
                   About BEYORI
                 </Link>
               </li>
-              <li>
-                <Link to="/design-system" className="site-footer__link">
-                  Design System
-                </Link>
-              </li>
             </ul>
           </div>
 

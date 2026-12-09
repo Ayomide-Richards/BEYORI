@@ -21,6 +21,62 @@
   color: var(--by-brand-soft-chalk);
 }
 
+.page-hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-8);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .page-hero__split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: var(--by-space-10);
+  }
+}
+
+.page-hero__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-hero__illustration {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  object-fit: contain;
+}
+
+.page-hero__illustration--compact {
+  max-width: 420px;
+}
+
+.page-hero__photo {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  border-radius: var(--by-radius-lg);
+  object-fit: cover;
+}
+
+.detail-hero-cta {
+  width: 100%;
+  max-width: 360px;
+  padding-top: var(--by-space-2);
+}
+
+.detail-hero-media {
+  border-radius: var(--by-radius-lg);
+  overflow: hidden;
+}
+
+.detail-hero-media .by-opt-img-frame {
+  border-radius: var(--by-radius-lg);
+}
+
 /* --------------------------------------------------------------------------
    Discovery Controls, Category Navigation, Filter Bar & Active Chips
    -------------------------------------------------------------------------- */

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Clock, Info, Layers, X } from 'lucide-react';
 import {
   Badge,
-  Breadcrumbs,
   Button,
   EmptyState,
   SearchField,
@@ -98,36 +97,34 @@ export const PathsPage: React.FC = () => {
   return (
     <>
       <section className="page-hero page-hero--dark by-surface-dark" data-surface="dark">
-        <div className="by-container by-stack" style={{ ['--by-stack-gap' as string]: '18px' }}>
-          <Breadcrumbs
-            items={[
-              {
-                label: 'Home',
-                href: '/',
-                onClick: (e) => {
-                  e.preventDefault();
-                  navigate('/');
-                },
-              },
-              { label: 'Learning Paths' },
-            ]}
-          />
+        <div className="by-container">
+          <div className="page-hero__split">
+            <div className="by-stack" style={{ ['--by-stack-gap' as string]: '16px' }}>
+              <Badge variant="lime" style={{ width: 'fit-content' }}>
+                Guided Sequences
+              </Badge>
 
-          <div className="by-cluster">
-            <span className="by-type-small" style={{ color: 'var(--by-text-inverse-muted)' }}>
-              {ALL_LEARNING_PATHS.length} guided sequences available
-            </span>
+              <h1 className="by-type-h1">Learning Paths</h1>
+              <p
+                className="by-type-body-lg"
+                style={{ margin: 0, maxWidth: '52ch', color: 'var(--by-text-inverse-muted)' }}
+              >
+                Structured multi-course sequences designed to help you build connected skills step
+                by step. Enrol in a path for guidance, or enrol independently in any individual
+                course.
+              </p>
+            </div>
+
+            <div className="page-hero__media">
+              <img
+                src="/images/paths-hero-steps.png"
+                alt="Learner stepping upward across guided learning milestones"
+                className="page-hero__illustration"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </div>
-
-          <h1 className="by-type-h1">Learning Paths</h1>
-          <p
-            className="by-type-body-lg"
-            style={{ margin: 0, maxWidth: '64ch', color: 'var(--by-text-inverse-muted)' }}
-          >
-            Learning paths are guided sequences of related courses designed to help you build
-            broader skills and work towards meaningful goals—without losing control over what you
-            enrol in and when.
-          </p>
         </div>
       </section>
 
