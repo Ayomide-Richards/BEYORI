@@ -86,14 +86,25 @@
   }
 }
 
-.by-surface-dark .by-progress__track {
-  background-color: rgba(247, 247, 242, 0.16);
+@media (prefers-reduced-motion: reduce) {
+  .by-progress__fill--indeterminate {
+    animation: none;
+    width: 100%;
+    opacity: 0.55;
+  }
 }
 
-.by-surface-dark .by-progress__label {
+.by-surface-dark .by-progress__track,
+[data-surface='dark'] .by-progress__track {
+  background-color: var(--by-border-dark);
+}
+
+.by-surface-dark .by-progress__label,
+[data-surface='dark'] .by-progress__label {
   color: var(--by-text-inverse);
 }
 
-.by-surface-dark .by-progress__value {
+.by-surface-dark .by-progress__value,
+[data-surface='dark'] .by-progress__value {
   color: var(--by-text-inverse-muted);
 }

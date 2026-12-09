@@ -153,7 +153,6 @@ export const PathsPage: React.FC = () => {
             <div className="discovery-search-row">
               <SearchField
                 label="Search learning paths"
-                size="lg"
                 value={query}
                 onChange={(e) => {
                   const val = e.target.value;

@@ -149,3 +149,17 @@
   border-color: var(--by-color-success-border);
   color: var(--by-color-success);
 }
+
+.course-card:hover .course-card__action--completed {
+  background-color: var(--by-color-success-bg);
+  border-color: var(--by-color-success);
+  color: var(--by-color-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-card:hover,
+  .course-card:active,
+  .course-card:hover .course-card__media img {
+    transform: none;
+  }
+}

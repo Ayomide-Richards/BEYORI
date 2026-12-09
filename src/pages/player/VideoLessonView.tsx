@@ -77,7 +77,7 @@ export const VideoLessonView: React.FC<VideoLessonViewProps> = ({ course, lesson
 
   return (
     <div className="by-stack" style={{ ['--by-stack-gap' as string]: '20px' }}>
-      <div ref={stageRef} className="video-stage">
+      <div ref={stageRef} className="video-stage by-surface-dark" data-surface="dark">
         <div
           className="video-viewport"
           style={{ backgroundImage: `url(${course.image})` }}
@@ -194,7 +194,7 @@ export const VideoLessonView: React.FC<VideoLessonViewProps> = ({ course, lesson
                   if (val > 0) setMuted(false);
                 }}
                 aria-label="Volume level"
-                style={{ width: 72, accentColor: 'var(--by-brand-electric-lime)' }}
+                className="video-volume-slider"
               />
 
               <select
@@ -260,25 +260,42 @@ export const VideoLessonView: React.FC<VideoLessonViewProps> = ({ course, lesson
             </div>
 
             <div className="by-cluster" style={{ ['--by-cluster-gap' as string]: '8px' }}>
-              {video.chapters.map((ch) => (
-                <button
-                  key={ch.label}
-                  type="button"
-                  className="filter-chip"
-                  onClick={() => setCurrentSec(ch.timeSec)}
-                >
-                  {ch.label}
-                </button>
-              ))}
+              {video.chapters.map((ch) => {
+                const isActiveChapter = activeChapter?.label === ch.label;
+                return (
+                  <button
+                    key={ch.label}
+                    type="button"
+                    className="filter-chip"
+                    aria-pressed={isActiveChapter}
+                    style={
+                      isActiveChapter
+                        ? {
+                            backgroundColor: 'var(--by-brand-deep-forest)',
+                            borderColor: 'var(--by-brand-deep-forest)',
+                            color: 'var(--by-brand-soft-chalk)',
+                          }
+                        : undefined
+                    }
+                    onClick={() => setCurrentSec(ch.timeSec)}
+                  >
+                    {ch.label}
+                  </button>
+                );
+              })}
             </div>
 
             <ul className="page-module-list">
               {video.objectives.map((obj) => (
-                <li key={obj} className="by-cluster by-type-small" style={{ flexWrap: 'nowrap' }}>
+                <li
+                  key={obj}
+                  className="by-cluster by-type-small"
+                  style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}
+                >
                   <CheckCircle2
                     size={16}
                     strokeWidth={1.75}
-                    style={{ color: 'var(--by-color-success)', flexShrink: 0 }}
+                    style={{ color: 'var(--by-color-success)', flexShrink: 0, marginTop: 2 }}
                     aria-hidden="true"
                   />
                   <span>{obj}</span>

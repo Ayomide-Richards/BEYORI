@@ -7,7 +7,7 @@
 .by-tooltip {
   position: absolute;
   z-index: var(--by-z-tooltip);
-  max-width: 240px;
+  max-width: min(240px, calc(100vw - var(--by-space-8)));
   width: max-content;
   padding: var(--by-space-2) var(--by-space-3);
   background-color: var(--by-brand-deep-forest);
@@ -21,25 +21,25 @@
 }
 
 .by-tooltip--top {
-  bottom: calc(100% + 8px);
+  bottom: calc(100% + var(--by-space-2));
   left: 50%;
   transform: translateX(-50%);
 }
 
 .by-tooltip--bottom {
-  top: calc(100% + 8px);
+  top: calc(100% + var(--by-space-2));
   left: 50%;
   transform: translateX(-50%);
 }
 
 .by-tooltip--left {
-  right: calc(100% + 8px);
+  right: calc(100% + var(--by-space-2));
   top: 50%;
   transform: translateY(-50%);
 }
 
 .by-tooltip--right {
-  left: calc(100% + 8px);
+  left: calc(100% + var(--by-space-2));
   top: 50%;
   transform: translateY(-50%);
 }

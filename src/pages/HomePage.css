@@ -345,9 +345,22 @@
   transform: translateY(-2px);
 }
 
+.path-card:active {
+  transform: translateY(0);
+}
+
 .path-card:focus-visible {
   outline: none;
   box-shadow: var(--by-focus-ring-on-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-tile:hover,
+  .category-tile:active,
+  .path-card:hover,
+  .path-card:active {
+    transform: none;
+  }
 }
 
 .path-card__skills {

@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, ClipboardCheck, RotateCcw } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  CheckSquare,
+  Circle,
+  ClipboardCheck,
+  RotateCcw,
+  Square,
+} from 'lucide-react';
 import { Badge, Button, Card, CardBody } from '../../design-system';
 import type { PlayerLessonItem } from '../../data/courseContent';
 import type { AssessmentAttemptRecord } from '../../types/account';
@@ -284,14 +292,18 @@ export const AssessmentLessonView: React.FC<AssessmentLessonViewProps> = ({
                             : selectSingle(q.id, oIdx)
                         }
                       >
-                        <span>
-                          {q.type === 'multi-select'
-                            ? isSelected
-                              ? '☑'
-                              : '☐'
-                            : isSelected
-                              ? '●'
-                              : '○'}
+                        <span className="quiz-option__marker" aria-hidden="true">
+                          {q.type === 'multi-select' ? (
+                            isSelected ? (
+                              <CheckSquare size={17} strokeWidth={2} />
+                            ) : (
+                              <Square size={17} strokeWidth={1.75} />
+                            )
+                          ) : isSelected ? (
+                            <CheckCircle2 size={17} strokeWidth={2} />
+                          ) : (
+                            <Circle size={17} strokeWidth={1.75} />
+                          )}
                         </span>
                         <span>{opt}</span>
                       </button>

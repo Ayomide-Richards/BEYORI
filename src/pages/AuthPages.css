@@ -67,6 +67,12 @@
   gap: 4px;
 }
 
+.auth-intent-card :focus-visible {
+  outline: 2px solid var(--by-focus-ring-color);
+  outline-offset: 2px;
+  border-radius: var(--by-radius-sm);
+}
+
 .auth-brand-points {
   position: relative;
   z-index: 2;
@@ -237,7 +243,7 @@
   position: sticky;
   top: 0;
   z-index: var(--by-z-sticky);
-  background-color: rgba(247, 247, 242, 0.95);
+  background-color: var(--by-bg-header-frosted);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--by-border);
 }
@@ -324,6 +330,17 @@
   transform: translateY(-1px);
 }
 
+.onboarding-option:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-option:hover,
+  .onboarding-option:active {
+    transform: none;
+  }
+}
+
 .onboarding-option:focus-visible {
   outline: none;
   box-shadow: var(--by-focus-ring);
@@ -369,10 +386,14 @@
 
 .onboarding-rec-reason {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
-  margin-bottom: var(--by-space-2);
   font-size: var(--by-text-caption-size);
   font-weight: var(--by-weight-medium);
   color: var(--by-color-success);
+}
+
+.onboarding-rec-reason svg {
+  flex-shrink: 0;
+  margin-top: 2px;
 }

@@ -24,16 +24,22 @@
   border-color: var(--by-color-error);
 }
 
+.by-select-wrap--error:focus-within {
+  border-color: var(--by-color-error);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.16);
+}
+
 .by-select-wrap--disabled {
   background-color: var(--by-bg-secondary);
   opacity: 0.72;
+  cursor: not-allowed;
 }
 
 .by-select {
   appearance: none;
   -webkit-appearance: none;
   width: 100%;
-  min-height: 44px;
+  min-height: 42px; /* +2px wrapper border = 44px exact match with Button md & Input md */
   padding: 0 var(--by-space-10) 0 var(--by-space-4);
   border: 0;
   background: transparent;
@@ -65,6 +71,9 @@
   position: absolute;
   top: calc(100% + var(--by-space-2));
   min-width: 220px;
+  max-width: calc(100vw - var(--by-space-8));
+  max-height: min(360px, 60vh);
+  overflow-y: auto;
   padding: var(--by-space-2);
   background-color: var(--by-bg-card);
   border: 1px solid var(--by-border);

@@ -351,7 +351,8 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
   const selectLesson = (lessonId: string) => {
     setActiveLessonId(lessonId);
     setMobileCurriculumOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
 
   const handleNextLesson = () => {
@@ -482,12 +483,16 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
           <Link
             to="/dashboard"
             aria-label="BEYORI overview"
+            className="player-topbar__brand"
             style={{ display: 'inline-flex', flexShrink: 0 }}
           >
             <BeyoriMark variant="primary-light" framed={false} size={28} />
           </Link>
 
-          <span className="player-topbar__divider" aria-hidden="true" />
+          <span
+            className="player-topbar__divider player-topbar__divider--brand"
+            aria-hidden="true"
+          />
 
           <Button
             variant="ghost"
@@ -498,7 +503,10 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
             My Learning
           </Button>
 
-          <span className="player-topbar__divider" aria-hidden="true" />
+          <span
+            className="player-topbar__divider player-topbar__divider--title"
+            aria-hidden="true"
+          />
 
           <p className="player-topbar__title">{course.title}</p>
         </div>
@@ -972,7 +980,13 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
 
         {/* Contextual AI Learning Companion Drawer (Non-Obstructive) */}
         {tutorOpen && (
-          <aside className="player-tutor-drawer" aria-label="Contextual AI Learning Companion">
+          <>
+            <div
+              className="player-curriculum__backdrop"
+              onClick={() => setTutorOpen(false)}
+              aria-hidden="true"
+            />
+            <aside className="player-tutor-drawer" aria-label="Contextual AI Learning Companion">
             <div className="player-curriculum__head">
               <div
                 className="by-stack"
@@ -1054,7 +1068,7 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
                 handleAskTutor(tutorInput);
               }}
             >
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
                 <Input
                   size="sm"
                   value={tutorInput}
@@ -1073,6 +1087,7 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
               </Button>
             </form>
           </aside>
+          </>
         )}
       </div>
 

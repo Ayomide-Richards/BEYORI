@@ -381,9 +381,9 @@ export const CompanionPage: React.FC = () => {
         {/* Anchored Bottom Message Composer */}
         <form onSubmit={handleSubmit} className="companion-composer">
           <div className="companion-composer__inner">
-            <div style={{ flex: 1 }}>
-              <Input
-                value={input}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <Input
+                        value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about courses, learning paths, certificates, or your progress…"
                 aria-label="Ask the AI Learning Companion"

@@ -94,7 +94,9 @@ export const NotificationsPage: React.FC = () => {
                   <div className="by-stack" style={{ ['--by-stack-gap' as string]: '6px', flex: 1 }}>
                     <div className="by-cluster">
                       {!item.read && <Badge variant="lime">Unread</Badge>}
-                      <Badge variant="neutral">{item.type}</Badge>
+                      <Badge variant="neutral">
+                        {item.type.charAt(0).toUpperCase() + item.type.slice(1)}
+                      </Badge>
                       <span className="by-type-caption by-text-muted">
                         {formatRelativeDate(item.createdAt)}
                       </span>

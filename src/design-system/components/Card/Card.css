@@ -21,14 +21,34 @@
   border-color: var(--by-border);
 }
 
-.by-card--subtle .by-text-muted {
+.by-card--subtle .by-text-muted,
+.by-card--subtle .by-progress__value,
+.by-card--subtle .by-field__hint {
   color: var(--by-text-muted-on-mist);
+}
+
+.by-card--subtle .by-progress__track {
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+}
+
+.by-card--subtle .by-badge--neutral {
+  background-color: var(--by-bg-card);
+  border-color: var(--by-border-strong);
 }
 
 .by-card--dark {
   background-color: var(--by-bg-dark);
   border-color: var(--by-border-dark);
   color: var(--by-text-inverse);
+}
+
+.by-card--dark.by-card--interactive:hover {
+  border-color: rgba(247, 247, 242, 0.36);
+}
+
+.by-card--dark.by-card--interactive:focus-visible {
+  box-shadow: var(--by-focus-ring-on-dark);
 }
 
 .by-card--interactive {
@@ -49,6 +69,13 @@
 .by-card--interactive:focus-visible {
   outline: none;
   box-shadow: var(--by-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .by-card--interactive:hover,
+  .by-card--interactive:active {
+    transform: none;
+  }
 }
 
 .by-card--pad-none .by-card__body {

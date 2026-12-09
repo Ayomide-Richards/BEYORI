@@ -58,7 +58,7 @@
 
 .by-input {
   width: 100%;
-  min-height: 44px;
+  min-height: 42px; /* +2px wrapper border = 44px exact match with Button md */
   padding: 0 var(--by-space-4);
   border: 0;
   background: transparent;
@@ -69,12 +69,12 @@
 }
 
 .by-input--sm {
-  min-height: 36px;
+  min-height: 34px; /* +2px wrapper border = 36px exact match with Button sm */
   padding: 0 var(--by-space-3);
 }
 
 .by-input--lg {
-  min-height: 50px;
+  min-height: 50px; /* +2px wrapper border = 52px exact match with Button lg */
   font-size: var(--by-text-body-size);
 }
 
@@ -114,14 +114,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-right: var(--by-space-2);
+  width: 32px;
+  height: 32px;
+  margin-right: var(--by-space-1);
   border: 0;
   border-radius: var(--by-radius-sm);
   background: transparent;
   color: var(--by-text-muted);
   cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--by-duration-fast) var(--by-ease-standard),
+    color var(--by-duration-fast) var(--by-ease-standard);
 }
 
 .by-input__clear:hover {
@@ -153,6 +157,38 @@
   font-size: var(--by-text-caption-size);
   line-height: var(--by-text-caption-lh);
   color: var(--by-text-muted);
+}
+
+.by-textarea {
+  width: 100%;
+  padding: var(--by-space-3) var(--by-space-4);
+  border-radius: var(--by-radius-md);
+  border: 1px solid var(--by-border);
+  background-color: var(--by-bg-card);
+  color: var(--by-text-primary);
+  font-family: var(--by-font-sans);
+  font-size: var(--by-text-small-size);
+  line-height: 1.55;
+  resize: vertical;
+  transition:
+    border-color var(--by-duration-fast) var(--by-ease-standard),
+    box-shadow var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.by-textarea:hover:not(:disabled) {
+  border-color: var(--by-border-strong);
+}
+
+.by-textarea:focus-visible {
+  outline: none;
+  border-color: var(--by-border-focus);
+  box-shadow: 0 0 0 3px rgba(21, 29, 26, 0.12);
+}
+
+.by-textarea:disabled {
+  background-color: var(--by-bg-secondary);
+  opacity: 0.72;
+  cursor: not-allowed;
 }
 
 .by-field__error {

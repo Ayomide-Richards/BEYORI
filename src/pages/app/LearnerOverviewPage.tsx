@@ -148,7 +148,7 @@ export const LearnerOverviewPage: React.FC = () => {
           {isDemoAccount && (
             <Button
               variant="secondary"
-              size="sm"
+              size="md"
               loading={resettingDemo}
               loadingText="Resetting…"
               leftIcon={<RotateCcw size={14} strokeWidth={1.75} />}

@@ -274,7 +274,6 @@ export const CoursesPage: React.FC = () => {
             <div className="discovery-search-row">
               <SearchField
                 label="Search courses"
-                size="lg"
                 value={query}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -289,7 +288,7 @@ export const CoursesPage: React.FC = () => {
               />
 
               <div className="by-cluster" style={{ alignItems: 'flex-end', flexWrap: 'nowrap' }}>
-                <div style={{ flex: 1 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <Select
                     label="Sort by"
                     value={sortBy}

@@ -331,8 +331,8 @@ export const MyProgressPage: React.FC = () => {
                           : 0;
                       return (
                         <div key={day.isoDay} className="activity-bar-col">
-                          <span className="by-type-caption by-text-muted">
-                            {day.minutes > 0 ? `${day.minutes}m` : ''}
+                          <span className="activity-bar-value by-text-muted">
+                            {day.minutes > 0 ? `${day.minutes}m` : '\u00A0'}
                           </span>
                           <div className="activity-bar-track">
                             {heightPct > 0 && (

@@ -23,7 +23,9 @@
   --by-bg-card: var(--by-brand-white);
   --by-bg-secondary: var(--by-brand-mist);
   --by-bg-dark: var(--by-brand-deep-forest);
+  --by-bg-dark-deep: #101714;
   --by-bg-dark-elevated: #1E2925;
+  --by-bg-header-frosted: rgba(247, 247, 242, 0.94);
   --by-bg-overlay: rgba(21, 29, 26, 0.56);
 
   --by-text-primary: var(--by-brand-deep-forest);
@@ -88,6 +90,8 @@
   --by-surface-sage-soft: #DCE8E1;
   --by-surface-tangerine-soft: #FBE6CE;
   --by-surface-lime-soft: #EEF9C0;
+  --by-surface-lime-subtle: #F2F7E4;
+  --by-surface-lime-border: #C8DD69;
 
   /* ------------------------------------------------------------------------
      4. Typography Tokens

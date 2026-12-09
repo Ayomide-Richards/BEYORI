@@ -147,7 +147,7 @@ export const LearnerDiscoverPage: React.FC = () => {
           />
 
           <div className="by-cluster" style={{ alignItems: 'flex-end', flexWrap: 'nowrap' }}>
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
               <Select
                 label="Sort by"
                 value={sortBy}

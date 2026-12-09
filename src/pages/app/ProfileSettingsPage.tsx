@@ -209,19 +209,10 @@ export const ProfileSettingsPage: React.FC = () => {
             <textarea
               id="learner-bio"
               rows={3}
+              className="by-textarea"
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Share a short note about what you are studying or working towards…"
-              style={{
-                width: '100%',
-                padding: '12px 16px',
-                borderRadius: 'var(--by-radius-md)',
-                border: '1px solid var(--by-border)',
-                backgroundColor: 'var(--by-bg-card)',
-                resize: 'vertical',
-                fontFamily: 'var(--by-font-sans)',
-                fontSize: 'var(--by-text-small-size)',
-              }}
             />
           </div>
 
