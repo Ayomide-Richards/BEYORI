@@ -1,0 +1,269 @@
+/* Top Navigation Bar (Public Website & Authenticated Learner App) */
+.by-topnav {
+  position: sticky;
+  top: 0;
+  z-index: var(--by-z-sticky);
+  background-color: rgba(247, 247, 242, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--by-border);
+}
+
+.by-topnav--dark {
+  background-color: rgba(21, 29, 26, 0.95);
+  border-bottom-color: var(--by-border-dark);
+}
+
+.by-topnav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-6);
+  min-height: 68px;
+}
+
+.by-topnav__brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.by-topnav__links {
+  display: none;
+  align-items: center;
+  gap: var(--by-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 960px) {
+  .by-topnav__links {
+    display: flex;
+  }
+}
+
+.by-topnav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--by-space-2);
+  min-height: 38px;
+  padding: 0 var(--by-space-3);
+  border-radius: var(--by-radius-sm);
+  font-size: var(--by-text-small-size);
+  font-weight: var(--by-weight-medium);
+  color: var(--by-text-muted);
+  text-decoration: none;
+  transition:
+    color var(--by-duration-fast) var(--by-ease-standard),
+    background-color var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.by-topnav__link:hover {
+  color: var(--by-text-primary);
+  background-color: var(--by-bg-secondary);
+}
+
+.by-topnav__link[aria-current='page'] {
+  color: var(--by-text-primary);
+  font-weight: var(--by-weight-semibold);
+  background-color: var(--by-bg-secondary);
+}
+
+.by-topnav--dark .by-topnav__link {
+  color: var(--by-text-inverse-muted);
+}
+
+.by-topnav--dark .by-topnav__link:hover,
+.by-topnav--dark .by-topnav__link[aria-current='page'] {
+  color: var(--by-text-inverse);
+  background-color: rgba(247, 247, 242, 0.09);
+}
+
+.by-topnav__actions {
+  display: none;
+  align-items: center;
+  gap: var(--by-space-3);
+}
+
+@media (min-width: 960px) {
+  .by-topnav__actions {
+    display: flex;
+  }
+}
+
+.by-topnav__mobile-toggle {
+  display: inline-flex;
+}
+
+@media (min-width: 960px) {
+  .by-topnav__mobile-toggle {
+    display: none;
+  }
+}
+
+.by-topnav__mobile-menu {
+  border-top: 1px solid var(--by-border);
+  background-color: var(--by-bg-app);
+  padding: var(--by-space-4) var(--by-page-padding) var(--by-space-6);
+}
+
+.by-topnav--dark .by-topnav__mobile-menu {
+  border-top-color: var(--by-border-dark);
+  background-color: var(--by-bg-dark);
+}
+
+.by-topnav__mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-1);
+  list-style: none;
+  margin: 0 0 var(--by-space-4);
+  padding: 0;
+}
+
+.by-topnav__mobile-list .by-topnav__link {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--by-space-3);
+}
+
+/* Sidebar Navigation (Authenticated Learner Application) */
+.by-sidenav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-6);
+  width: 100%;
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+  padding: var(--by-space-4);
+}
+
+.by-sidenav__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-1);
+}
+
+.by-sidenav__group-label {
+  padding: 0 var(--by-space-3) var(--by-space-2);
+  font-family: var(--by-font-display);
+  font-size: 0.6875rem;
+  font-weight: var(--by-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--by-text-muted);
+}
+
+.by-sidenav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.by-sidenav__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+  width: 100%;
+  min-height: 42px;
+  padding: 0 var(--by-space-3);
+  border: 0;
+  border-radius: var(--by-radius-md);
+  background: transparent;
+  color: var(--by-text-muted);
+  font-size: var(--by-text-small-size);
+  font-weight: var(--by-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--by-duration-fast) var(--by-ease-standard),
+    color var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.by-sidenav__item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--by-space-3);
+}
+
+.by-sidenav__item:hover {
+  background-color: var(--by-bg-secondary);
+  color: var(--by-text-primary);
+}
+
+.by-sidenav__item[aria-current='page'] {
+  background-color: var(--by-brand-deep-forest);
+  color: var(--by-brand-soft-chalk);
+  font-weight: var(--by-weight-semibold);
+}
+
+.by-sidenav__item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: var(--by-radius-pill);
+  font-size: var(--by-text-caption-size);
+  font-weight: var(--by-weight-semibold);
+  background-color: var(--by-bg-secondary);
+  color: var(--by-text-primary);
+}
+
+.by-sidenav__item[aria-current='page'] .by-sidenav__item-badge {
+  background-color: var(--by-brand-electric-lime);
+  color: var(--by-brand-deep-forest);
+}
+
+/* Breadcrumbs */
+.by-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--by-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--by-text-small-size);
+}
+
+.by-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--by-space-2);
+}
+
+.by-breadcrumbs__link {
+  color: var(--by-text-muted);
+  text-decoration: none;
+}
+
+.by-breadcrumbs__link:hover {
+  color: var(--by-text-primary);
+  text-decoration: underline;
+}
+
+.by-breadcrumbs__current {
+  color: var(--by-text-primary);
+  font-weight: var(--by-weight-medium);
+}
+
+.by-breadcrumbs__sep {
+  color: var(--by-text-muted);
+  display: inline-flex;
+}
+
+.by-surface-dark .by-breadcrumbs__link,
+.by-surface-dark .by-breadcrumbs__sep {
+  color: var(--by-text-inverse-muted);
+}
+
+.by-surface-dark .by-breadcrumbs__link:hover,
+.by-surface-dark .by-breadcrumbs__current {
+  color: var(--by-text-inverse);
+}

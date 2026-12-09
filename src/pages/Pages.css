@@ -1,0 +1,484 @@
+/* ==========================================================================
+   BEYORI Stage 3 — Course Discovery, Course Details, Learning Paths & Auth
+   Built strictly on established BEYORI design system tokens (--by-*).
+   ========================================================================== */
+
+.page-hero {
+  padding-block: var(--by-space-10) var(--by-space-10);
+  border-bottom: 1px solid var(--by-border);
+  background-color: var(--by-bg-app);
+}
+
+@media (min-width: 1024px) {
+  .page-hero {
+    padding-block: var(--by-space-12) var(--by-space-12);
+  }
+}
+
+.page-hero--dark {
+  background-color: var(--by-brand-deep-forest);
+  border-bottom-color: var(--by-border-dark);
+  color: var(--by-brand-soft-chalk);
+}
+
+/* --------------------------------------------------------------------------
+   Discovery Controls, Category Navigation, Filter Bar & Active Chips
+   -------------------------------------------------------------------------- */
+.discovery-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-5);
+  margin-bottom: var(--by-space-8);
+}
+
+.discovery-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-4);
+  align-items: end;
+}
+
+@media (min-width: 960px) {
+  .discovery-search-row {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+
+.discovery-category-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--by-space-2);
+}
+
+.page-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 var(--by-space-4);
+  border-radius: var(--by-radius-pill);
+  border: 1px solid var(--by-border);
+  background-color: var(--by-bg-card);
+  color: var(--by-text-primary);
+  font-size: var(--by-text-small-size);
+  font-weight: var(--by-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--by-duration-fast) var(--by-ease-standard),
+    border-color var(--by-duration-fast) var(--by-ease-standard),
+    color var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.page-pill:hover {
+  border-color: var(--by-brand-deep-forest);
+}
+
+.page-pill[aria-pressed='true'] {
+  background-color: var(--by-brand-deep-forest);
+  border-color: var(--by-brand-deep-forest);
+  color: var(--by-brand-soft-chalk);
+}
+
+.page-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--by-radius-pill);
+  background-color: var(--by-bg-secondary);
+  color: var(--by-text-primary);
+  font-size: var(--by-text-caption-size);
+  font-weight: var(--by-weight-semibold);
+}
+
+.page-pill[aria-pressed='true'] .page-pill__count {
+  background-color: var(--by-brand-electric-lime);
+  color: var(--by-brand-deep-forest);
+}
+
+.discovery-filter-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-4);
+  padding: var(--by-space-5);
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+}
+
+@media (min-width: 640px) {
+  .discovery-filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .discovery-filter-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.discovery-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-4);
+  padding-bottom: var(--by-space-4);
+  border-bottom: 1px solid var(--by-border);
+}
+
+.discovery-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--by-space-2);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px 4px 12px;
+  border-radius: var(--by-radius-pill);
+  background-color: var(--by-bg-secondary);
+  border: 1px solid var(--by-border-strong);
+  color: var(--by-text-primary);
+  font-size: var(--by-text-caption-size);
+  font-weight: var(--by-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--by-duration-fast) var(--by-ease-standard),
+    border-color var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.filter-chip:hover {
+  background-color: var(--by-brand-electric-lime);
+  border-color: var(--by-brand-deep-forest);
+}
+
+.filter-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--by-focus-ring);
+}
+
+/* --------------------------------------------------------------------------
+   Detail Layouts (Course Details & Learning Path Details)
+   -------------------------------------------------------------------------- */
+.page-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-8);
+  align-items: start;
+}
+
+.page-detail-grid--hero {
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .page-detail-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+    gap: var(--by-space-10);
+  }
+
+  .page-detail-grid--hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  }
+
+  .page-detail-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.detail-enrol-card {
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--by-shadow-sm);
+}
+
+.detail-enrol-card .by-opt-img-frame {
+  border-radius: 0;
+  border-bottom: 1px solid var(--by-border);
+}
+
+.detail-enrol-card__body {
+  padding: var(--by-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-5);
+}
+
+.detail-facts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-facts-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+  padding-block: var(--by-space-3);
+  border-bottom: 1px solid var(--by-border);
+  font-size: var(--by-text-small-size);
+}
+
+.detail-facts-row:first-child {
+  padding-top: 0;
+}
+
+.detail-facts-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detail-facts-row__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--by-space-2);
+  color: var(--by-text-muted);
+}
+
+.detail-facts-row__value {
+  font-weight: var(--by-weight-medium);
+  color: var(--by-text-primary);
+  text-align: right;
+}
+
+/* Curriculum Accordion */
+.curriculum-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-3);
+}
+
+.curriculum-module {
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+  overflow: hidden;
+}
+
+.curriculum-module__trigger {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--by-space-4);
+  padding: var(--by-space-5) var(--by-space-6);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--by-text-primary);
+  transition: background-color var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.curriculum-module__trigger:hover {
+  background-color: var(--by-bg-app);
+}
+
+.curriculum-module__trigger:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--by-brand-deep-forest);
+}
+
+.curriculum-module__lessons {
+  list-style: none;
+  margin: 0;
+  padding: var(--by-space-2) var(--by-space-6) var(--by-space-5);
+  border-top: 1px solid var(--by-border);
+  background-color: var(--by-bg-app);
+  display: flex;
+  flex-direction: column;
+}
+
+.curriculum-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-4);
+  padding-block: var(--by-space-3);
+  border-bottom: 1px solid var(--by-border);
+  font-size: var(--by-text-small-size);
+}
+
+.curriculum-lesson:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Instructor Card */
+.instructor-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-4);
+  padding: var(--by-space-6);
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+}
+
+@media (min-width: 560px) {
+  .instructor-card {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.instructor-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--by-radius-md);
+  background-color: var(--by-brand-deep-forest);
+  color: var(--by-brand-electric-lime);
+  font-family: var(--by-font-display);
+  font-size: 1.125rem;
+  font-weight: var(--by-weight-bold);
+  flex-shrink: 0;
+}
+
+/* Outcomes & Sequence Lists */
+.page-module-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-3);
+}
+
+.page-module-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-4);
+  padding: var(--by-space-4) var(--by-space-5);
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-md);
+}
+
+.path-sequence-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-4);
+  padding: var(--by-space-6);
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+}
+
+.path-sequence-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+}
+
+.path-sequence-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+  padding-top: var(--by-space-4);
+  border-top: 1px solid var(--by-border);
+}
+
+/* Learning Path Catalogue Card */
+.path-catalog-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+  padding: var(--by-space-6);
+  text-decoration: none;
+  color: var(--by-text-primary);
+  transition:
+    border-color var(--by-duration-fast) var(--by-ease-standard),
+    box-shadow var(--by-duration-fast) var(--by-ease-standard),
+    transform var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.path-catalog-card:hover {
+  border-color: var(--by-brand-deep-forest);
+  box-shadow: var(--by-shadow-md);
+  transform: translateY(-2px);
+}
+
+.path-catalog-card:focus-visible {
+  outline: none;
+  box-shadow: var(--by-focus-ring);
+}
+
+.path-catalog-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+  margin-top: var(--by-space-6);
+  padding-top: var(--by-space-4);
+  border-top: 1px solid var(--by-border);
+}
+
+/* Callout & Status Banners */
+.page-rule-callout {
+  display: flex;
+  gap: var(--by-space-3);
+  padding: var(--by-space-4) var(--by-space-5);
+  background-color: var(--by-color-info-bg);
+  border: 1px solid var(--by-color-info-border);
+  border-radius: var(--by-radius-md);
+  color: var(--by-text-primary);
+  font-size: var(--by-text-small-size);
+}
+
+.page-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--by-space-3);
+  padding: var(--by-space-4);
+  border-radius: var(--by-radius-md);
+  font-size: var(--by-text-small-size);
+}
+
+.page-status-banner--success {
+  background-color: var(--by-color-success-bg);
+  border: 1px solid var(--by-color-success-border);
+  color: var(--by-color-success);
+}
+
+.page-status-banner--neutral {
+  background-color: var(--by-bg-secondary);
+  border: 1px solid var(--by-border);
+  color: var(--by-text-primary);
+}
+
+/* Auth Shell */
+.auth-shell {
+  padding-block: var(--by-space-14);
+}
+
+.auth-card-wrap {
+  max-width: 500px;
+  margin-inline: auto;
+}

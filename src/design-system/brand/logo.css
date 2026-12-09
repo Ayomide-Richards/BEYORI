@@ -1,0 +1,77 @@
+.by-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  text-decoration: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.by-logo--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55em;
+}
+
+.by-logo__mark {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.by-logo__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.by-logo__wordmark {
+  font-family: var(--by-font-display);
+  font-weight: var(--by-weight-bold);
+  letter-spacing: 0.06em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.by-logo__tagline {
+  font-family: var(--by-font-sans);
+  font-weight: var(--by-weight-medium);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+/* Sizes */
+.by-logo--xs .by-logo__wordmark { font-size: 0.9375rem; }
+.by-logo--xs .by-logo__tagline { font-size: 0.6875rem; }
+
+.by-logo--sm .by-logo__wordmark { font-size: 1.125rem; }
+.by-logo--sm .by-logo__tagline { font-size: 0.75rem; }
+
+.by-logo--md .by-logo__wordmark { font-size: 1.375rem; }
+.by-logo--md .by-logo__tagline { font-size: 0.75rem; }
+
+.by-logo--lg .by-logo__wordmark { font-size: 1.875rem; }
+.by-logo--lg .by-logo__tagline { font-size: 0.875rem; }
+
+.by-logo--xl .by-logo__wordmark { font-size: 2.375rem; }
+.by-logo--xl .by-logo__tagline { font-size: 0.9375rem; }
+
+/* Variant text colours */
+.by-logo--primary-dark,
+.by-logo--monochrome-dark {
+  color: var(--by-brand-deep-forest);
+}
+
+.by-logo--primary-dark .by-logo__tagline,
+.by-logo--monochrome-dark .by-logo__tagline {
+  color: var(--by-text-muted);
+}
+
+.by-logo--primary-light,
+.by-logo--monochrome-light {
+  color: var(--by-brand-soft-chalk);
+}
+
+.by-logo--primary-light .by-logo__tagline,
+.by-logo--monochrome-light .by-logo__tagline {
+  color: var(--by-text-inverse-muted);
+}

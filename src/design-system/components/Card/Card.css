@@ -1,0 +1,99 @@
+.by-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+  color: var(--by-text-primary);
+  overflow: visible;
+  transition:
+    border-color var(--by-duration-fast) var(--by-ease-standard),
+    box-shadow var(--by-duration-fast) var(--by-ease-standard),
+    transform var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.by-card--elevated {
+  box-shadow: var(--by-shadow-sm);
+}
+
+.by-card--subtle {
+  background-color: var(--by-bg-secondary);
+  border-color: var(--by-border);
+}
+
+.by-card--subtle .by-text-muted {
+  color: var(--by-text-muted-on-mist);
+}
+
+.by-card--dark {
+  background-color: var(--by-bg-dark);
+  border-color: var(--by-border-dark);
+  color: var(--by-text-inverse);
+}
+
+.by-card--interactive {
+  cursor: pointer;
+  text-align: left;
+}
+
+.by-card--interactive:hover {
+  border-color: var(--by-border-strong);
+  box-shadow: var(--by-shadow-md);
+  transform: translateY(-2px);
+}
+
+.by-card--interactive:active {
+  transform: translateY(0);
+}
+
+.by-card--interactive:focus-visible {
+  outline: none;
+  box-shadow: var(--by-focus-ring);
+}
+
+.by-card--pad-none .by-card__body {
+  padding: 0;
+}
+
+.by-card--pad-sm .by-card__header,
+.by-card--pad-sm .by-card__body,
+.by-card--pad-sm .by-card__footer {
+  padding: var(--by-space-4);
+}
+
+.by-card--pad-md .by-card__header,
+.by-card--pad-md .by-card__body,
+.by-card--pad-md .by-card__footer {
+  padding: var(--by-space-6);
+}
+
+.by-card--pad-lg .by-card__header,
+.by-card--pad-lg .by-card__body,
+.by-card--pad-lg .by-card__footer {
+  padding: var(--by-space-8);
+}
+
+.by-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--by-space-4);
+  border-bottom: 1px solid var(--by-border);
+}
+
+.by-card--dark .by-card__header,
+.by-card--dark .by-card__footer {
+  border-color: var(--by-border-dark);
+}
+
+.by-card__body {
+  flex: 1 1 auto;
+}
+
+.by-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+  border-top: 1px solid var(--by-border);
+}

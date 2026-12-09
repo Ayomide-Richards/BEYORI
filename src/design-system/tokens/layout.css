@@ -1,0 +1,96 @@
+/* ==========================================================================
+   BEYORI Design System — Layout & Responsive Grid System
+   12 cols desktop | 8 cols tablet | 4 cols mobile | max-width 1280px
+   ========================================================================== */
+
+.by-container {
+  width: 100%;
+  max-width: var(--by-max-width);
+  margin-inline: auto;
+  padding-inline: var(--by-page-padding);
+}
+
+.by-section {
+  padding-block: var(--by-space-12);
+}
+
+@media (min-width: 1024px) {
+  .by-section {
+    padding-block: var(--by-space-16);
+  }
+}
+
+.by-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--by-grid-columns), minmax(0, 1fr));
+  gap: var(--by-grid-gutter);
+}
+
+/* Column span helpers (mobile-first, responsive breakpoints) */
+.by-col-span-full {
+  grid-column: 1 / -1;
+}
+
+.by-col-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.by-col-span-4 {
+  grid-column: span 4 / span 4;
+}
+
+@media (min-width: 640px) {
+  .by-md-col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+  .by-md-col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+}
+
+@media (min-width: 1024px) {
+  .by-lg-col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+  .by-lg-col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+  .by-lg-col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+  .by-lg-col-span-6 {
+    grid-column: span 6 / span 6;
+  }
+  .by-lg-col-span-7 {
+    grid-column: span 7 / span 7;
+  }
+  .by-lg-col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+  .by-lg-col-span-9 {
+    grid-column: span 9 / span 9;
+  }
+  .by-lg-col-span-12 {
+    grid-column: span 12 / span 12;
+  }
+}
+
+/* Composable flex layout primitives */
+.by-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-stack-gap, var(--by-space-4));
+}
+
+.by-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--by-cluster-gap, var(--by-space-3));
+}
+
+.by-divider {
+  border: 0;
+  border-top: 1px solid var(--by-border);
+  margin: 0;
+}

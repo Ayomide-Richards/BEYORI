@@ -1,0 +1,378 @@
+/* ==========================================================================
+   BEYORI Stage 4 — Authentication & Progressive Onboarding Styles
+   Strictly built on established BEYORI design tokens (--by-*).
+   ========================================================================== */
+
+.auth-page {
+  padding-block: var(--by-space-10) var(--by-space-16);
+}
+
+@media (min-width: 1024px) {
+  .auth-page {
+    padding-block: var(--by-space-14) var(--by-space-20);
+  }
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-8);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .auth-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: var(--by-space-10);
+  }
+}
+
+.auth-brand-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--by-space-8);
+  padding: var(--by-space-8);
+  background-color: var(--by-brand-deep-forest);
+  border-radius: var(--by-radius-xl);
+  color: var(--by-brand-soft-chalk);
+}
+
+@media (min-width: 960px) {
+  .auth-brand-panel {
+    min-height: 540px;
+    padding: var(--by-space-10);
+  }
+}
+
+.auth-brand-panel__motif {
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.auth-intent-card {
+  position: relative;
+  z-index: 2;
+  padding: var(--by-space-4) var(--by-space-5);
+  background-color: var(--by-brand-electric-lime);
+  border-radius: var(--by-radius-md);
+  color: var(--by-brand-deep-forest);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auth-brand-points {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-3);
+}
+
+.auth-brand-point {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--by-space-3);
+  font-size: var(--by-text-small-size);
+  color: var(--by-text-inverse-muted);
+}
+
+.auth-brand-point svg {
+  color: var(--by-brand-electric-lime);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.auth-form-card {
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-xl);
+  padding: var(--by-space-6);
+  box-shadow: var(--by-shadow-xs);
+}
+
+@media (min-width: 640px) {
+  .auth-form-card {
+    padding: var(--by-space-8) var(--by-space-10);
+  }
+}
+
+.auth-name-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-4);
+}
+
+@media (min-width: 520px) {
+  .auth-name-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Password toggle button inside Input */
+.auth-pw-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: var(--by-radius-sm);
+  background: transparent;
+  color: var(--by-text-muted);
+  cursor: pointer;
+}
+
+.auth-pw-toggle:hover {
+  background-color: var(--by-bg-secondary);
+  color: var(--by-text-primary);
+}
+
+.auth-pw-toggle:focus-visible {
+  outline: 2px solid var(--by-focus-ring-color);
+  outline-offset: 1px;
+}
+
+/* Password checklist */
+.auth-pw-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--by-space-2) var(--by-space-4);
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--by-text-caption-size);
+}
+
+.auth-pw-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--by-text-muted);
+}
+
+.auth-pw-rule--met {
+  color: var(--by-color-success);
+  font-weight: var(--by-weight-medium);
+}
+
+/* Accessible Checkbox */
+.auth-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--by-space-3);
+  font-size: var(--by-text-small-size);
+  color: var(--by-text-primary);
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.auth-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--by-brand-deep-forest);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--by-space-3);
+  padding: var(--by-space-4);
+  border-radius: var(--by-radius-md);
+  font-size: var(--by-text-small-size);
+}
+
+.auth-alert--error {
+  background-color: var(--by-color-error-bg);
+  border: 1px solid var(--by-color-error-border);
+  color: var(--by-color-error);
+}
+
+.auth-alert--info {
+  background-color: var(--by-color-info-bg);
+  border: 1px solid var(--by-color-info-border);
+  color: var(--by-text-primary);
+}
+
+.auth-alert--success {
+  background-color: var(--by-color-success-bg);
+  border: 1px solid var(--by-color-success-border);
+  color: var(--by-color-success);
+}
+
+.auth-prototype-note {
+  margin-top: var(--by-space-5);
+  padding: var(--by-space-3) var(--by-space-4);
+  background-color: var(--by-bg-app);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-md);
+  font-size: var(--by-text-caption-size);
+  color: var(--by-text-muted);
+}
+
+/* ==========================================================================
+   Onboarding Progressive Flow
+   ========================================================================== */
+.onboarding-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--by-bg-app);
+}
+
+.onboarding-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--by-z-sticky);
+  background-color: rgba(247, 247, 242, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--by-border);
+}
+
+.onboarding-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3) var(--by-space-4);
+  min-height: 68px;
+  padding-block: var(--by-space-2);
+}
+
+@media (max-width: 639px) {
+  .onboarding-header__inner > :nth-child(2) {
+    order: 3;
+    flex: 1 0 100% !important;
+  }
+}
+
+.onboarding-main {
+  flex: 1 1 auto;
+  padding-block: var(--by-space-10) var(--by-space-16);
+}
+
+.onboarding-stage {
+  max-width: 780px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-8);
+}
+
+.onboarding-stage--wide {
+  max-width: 1080px;
+}
+
+.onboarding-step-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--by-space-2);
+}
+
+.onboarding-option-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-3);
+}
+
+@media (min-width: 600px) {
+  .onboarding-option-grid--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) {
+  .onboarding-option-grid--3col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.onboarding-option {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--by-space-4);
+  width: 100%;
+  padding: var(--by-space-5) var(--by-space-5);
+  background-color: var(--by-bg-card);
+  border: 1.5px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+  text-align: left;
+  cursor: pointer;
+  color: var(--by-text-primary);
+  transition:
+    border-color var(--by-duration-fast) var(--by-ease-standard),
+    background-color var(--by-duration-fast) var(--by-ease-standard),
+    transform var(--by-duration-fast) var(--by-ease-standard);
+}
+
+.onboarding-option:hover {
+  border-color: var(--by-brand-deep-forest);
+  transform: translateY(-1px);
+}
+
+.onboarding-option:focus-visible {
+  outline: none;
+  box-shadow: var(--by-focus-ring);
+}
+
+.onboarding-option--selected {
+  border-color: var(--by-brand-deep-forest);
+  background-color: var(--by-brand-deep-forest);
+  color: var(--by-brand-soft-chalk);
+}
+
+.onboarding-option--selected .by-text-muted {
+  color: var(--by-text-inverse-muted);
+}
+
+.onboarding-option__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--by-radius-pill);
+  border: 1.5px solid var(--by-border-strong);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.onboarding-option--selected .onboarding-option__check {
+  background-color: var(--by-brand-electric-lime);
+  border-color: var(--by-brand-electric-lime);
+  color: var(--by-brand-deep-forest);
+}
+
+.onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+  padding-top: var(--by-space-6);
+  border-top: 1px solid var(--by-border);
+}
+
+.onboarding-rec-reason {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--by-space-2);
+  font-size: var(--by-text-caption-size);
+  font-weight: var(--by-weight-medium);
+  color: var(--by-color-success);
+}

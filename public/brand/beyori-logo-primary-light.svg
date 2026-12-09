@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 48" width="212" height="48" role="img" aria-label="BEYORI primary light logo">
+  <title>BEYORI — Primary Light Logo</title>
+  <g>
+    <path d="M8 6H15V42H8C6.895 42 6 41.105 6 40V8C6 6.895 6.895 6 8 6Z" fill="#F7F7F2" />
+    <path d="M18 6H28C32.418 6 36 9.582 36 14C36 18.418 32.418 22 28 22H18V16.5H27.5C28.881 16.5 30 15.381 30 14C30 12.619 28.881 11.5 27.5 11.5H18V6Z" fill="#D8F36A" />
+    <path d="M18 25H33.5C38.194 25 42 28.806 42 33.5C42 38.194 38.194 42 33.5 42H18V36.5H33C34.657 36.5 36 35.157 36 33.5C36 31.843 34.657 30.5 33 30.5H18V25Z" fill="#F7F7F2" />
+  </g>
+  <text
+    x="56"
+    y="33"
+    fill="#F7F7F2"
+    font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif"
+    font-size="29"
+    font-weight="700"
+    letter-spacing="0.06em"
+  >BEYORI</text>
+</svg>

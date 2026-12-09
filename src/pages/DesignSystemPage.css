@@ -1,0 +1,238 @@
+/* ==========================================================================
+   BEYORI Design System Foundation Showcase — Layout & Presentation Helpers
+   ========================================================================== */
+
+.ds-hero {
+  background-color: var(--by-brand-deep-forest);
+  color: var(--by-brand-soft-chalk);
+  border-bottom: 1px solid var(--by-border-dark);
+  padding-block: var(--by-space-14);
+}
+
+@media (min-width: 1024px) {
+  .ds-hero {
+    padding-block: var(--by-space-20);
+  }
+}
+
+.ds-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-8);
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .ds-hero__grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: var(--by-space-12);
+  }
+}
+
+.ds-hero__meta-card {
+  padding: var(--by-space-6);
+  background-color: var(--by-bg-dark-elevated);
+  border: 1px solid var(--by-border-dark);
+  border-radius: var(--by-radius-lg);
+}
+
+.ds-hero__traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--by-space-2);
+  margin-top: var(--by-space-4);
+}
+
+.ds-trait {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--by-radius-pill);
+  border: 1px solid rgba(247, 247, 242, 0.2);
+  color: var(--by-brand-soft-chalk);
+  font-size: var(--by-text-caption-size);
+  font-weight: var(--by-weight-medium);
+}
+
+.ds-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-2);
+  margin-bottom: var(--by-space-8);
+  max-width: 68ch;
+}
+
+.ds-section-head__eyebrow {
+  color: var(--by-text-muted);
+}
+
+/* Logo showcase tiles */
+.ds-logo-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 184px;
+  padding: var(--by-space-6);
+  border-radius: var(--by-radius-lg);
+  border: 1px solid var(--by-border);
+}
+
+.ds-logo-tile--light {
+  background-color: var(--by-brand-soft-chalk);
+  color: var(--by-brand-deep-forest);
+}
+
+.ds-logo-tile--white {
+  background-color: var(--by-brand-white);
+  color: var(--by-brand-deep-forest);
+}
+
+.ds-logo-tile--dark {
+  background-color: var(--by-brand-deep-forest);
+  border-color: var(--by-brand-deep-forest);
+  color: var(--by-brand-soft-chalk);
+}
+
+.ds-logo-tile--mist {
+  background-color: var(--by-brand-mist);
+  color: var(--by-brand-deep-forest);
+}
+
+.ds-logo-tile__stage {
+  display: flex;
+  align-items: center;
+  min-height: 84px;
+}
+
+.ds-logo-tile__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-2);
+  padding-top: var(--by-space-4);
+  border-top: 1px solid currentColor;
+  border-top-color: rgba(21, 29, 26, 0.1);
+  font-size: var(--by-text-caption-size);
+}
+
+.ds-logo-tile--dark .ds-logo-tile__meta {
+  border-top-color: rgba(247, 247, 242, 0.14);
+}
+
+/* Colour Swatches */
+.ds-swatch {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--by-bg-card);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-lg);
+  overflow: hidden;
+}
+
+.ds-swatch__color {
+  height: 88px;
+  padding: var(--by-space-3);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--by-border);
+}
+
+.ds-swatch__body {
+  padding: var(--by-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-swatch__hex {
+  font-family: var(--by-font-mono);
+  font-size: var(--by-text-caption-size);
+  color: var(--by-text-muted);
+}
+
+/* Typography Table */
+.ds-type-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--by-space-3);
+  padding: var(--by-space-5) var(--by-space-6);
+  border-bottom: 1px solid var(--by-border);
+  align-items: baseline;
+}
+
+.ds-type-row:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .ds-type-row {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--by-space-6);
+  }
+}
+
+/* Spacing Ruler */
+.ds-space-row {
+  display: grid;
+  grid-template-columns: 96px 56px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--by-space-3);
+  font-size: var(--by-text-caption-size);
+}
+
+.ds-space-bar {
+  height: 12px;
+  background-color: var(--by-brand-deep-forest);
+  border-radius: 3px;
+}
+
+/* Grid Demo Cell */
+.ds-grid-cell {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--by-bg-secondary);
+  border: 1px solid var(--by-border);
+  border-radius: var(--by-radius-sm);
+  font-family: var(--by-font-mono);
+  font-size: var(--by-text-caption-size);
+  color: var(--by-text-muted-on-mist);
+}
+
+/* Radii Demo */
+.ds-radius-box {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--by-bg-card);
+  border: 1.5px solid var(--by-brand-deep-forest);
+  font-family: var(--by-font-mono);
+  font-size: var(--by-text-caption-size);
+  font-weight: var(--by-weight-medium);
+}
+
+/* Component Workbench Block */
+.ds-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-5);
+}
+
+.ds-sublabel {
+  font-family: var(--by-font-display);
+  font-size: var(--by-text-caption-size);
+  font-weight: var(--by-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--by-text-muted);
+  margin: 0 0 var(--by-space-3);
+}
+
+.ds-footer {
+  border-top: 1px solid var(--by-border);
+  padding-block: var(--by-space-10);
+  background-color: var(--by-bg-card);
+}

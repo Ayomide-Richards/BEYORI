@@ -1,0 +1,31 @@
+.by-opt-img-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--by-bg-secondary);
+  border-radius: var(--by-radius-md);
+}
+
+.by-opt-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--by-duration-base) var(--by-ease-standard);
+}
+
+.by-opt-img--loaded {
+  opacity: 1;
+}
+
+.by-opt-img__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--by-text-muted-on-mist);
+  font-size: var(--by-text-caption-size);
+  padding: var(--by-space-4);
+  text-align: center;
+}

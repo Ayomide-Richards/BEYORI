@@ -1,0 +1,237 @@
+/* ==========================================================================
+   BEYORI Design System — Core Design Tokens
+   Brand: BEYORI ("Become more. Go further.")
+   Reusable across both the public website and authenticated learner app.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Brand Palette (Approved Initial Brand Colours)
+     ------------------------------------------------------------------------ */
+  --by-brand-deep-forest: #151D1A;
+  --by-brand-electric-lime: #D8F36A;
+  --by-brand-soft-chalk: #F7F7F2;
+  --by-brand-sage: #8DAD9B;
+  --by-brand-warm-tangerine: #F2A65A;
+  --by-brand-mist: #E8EBE5;
+  --by-brand-white: #FFFFFF;
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Interface Roles
+     ------------------------------------------------------------------------ */
+  --by-bg-app: var(--by-brand-soft-chalk);
+  --by-bg-card: var(--by-brand-white);
+  --by-bg-secondary: var(--by-brand-mist);
+  --by-bg-dark: var(--by-brand-deep-forest);
+  --by-bg-dark-elevated: #1E2925;
+  --by-bg-overlay: rgba(21, 29, 26, 0.56);
+
+  --by-text-primary: var(--by-brand-deep-forest);
+  --by-text-muted: #647067;
+  /* Accessible muted ink specifically for Mist (#E8EBE5) secondary surfaces (WCAG AA >= 4.5:1) */
+  --by-text-muted-on-mist: #4F5B53;
+  --by-text-inverse: var(--by-brand-soft-chalk);
+  --by-text-inverse-muted: #B8C4BC;
+
+  --by-border: #D9DED7;
+  --by-border-strong: #9AA59C;
+  --by-border-focus: var(--by-brand-deep-forest);
+  --by-border-dark: rgba(247, 247, 242, 0.16);
+
+  /* Interactive Button Tokens */
+  --by-btn-primary-bg: var(--by-brand-deep-forest);
+  --by-btn-primary-bg-hover: #24322D;
+  --by-btn-primary-bg-active: #0C1210;
+  --by-btn-primary-text: var(--by-brand-soft-chalk);
+
+  --by-btn-accent-bg: var(--by-brand-electric-lime);
+  --by-btn-accent-bg-hover: #CBE952;
+  --by-btn-accent-bg-active: #BCD942;
+  --by-btn-accent-text: var(--by-brand-deep-forest);
+
+  --by-btn-secondary-bg: var(--by-brand-white);
+  --by-btn-secondary-bg-hover: var(--by-brand-mist);
+  --by-btn-secondary-bg-active: #DCE1D8;
+  --by-btn-secondary-text: var(--by-brand-deep-forest);
+
+  --by-btn-ghost-bg-hover: rgba(21, 29, 26, 0.06);
+  --by-btn-ghost-bg-active: rgba(21, 29, 26, 0.11);
+
+  /* Focus Ring */
+  --by-focus-ring-color: #151D1A;
+  --by-focus-ring-accent: #D8F36A;
+  --by-focus-ring: 0 0 0 2px var(--by-bg-app), 0 0 0 4px var(--by-focus-ring-color);
+  --by-focus-ring-on-dark: 0 0 0 2px var(--by-brand-deep-forest), 0 0 0 4px var(--by-focus-ring-accent);
+
+  /* ------------------------------------------------------------------------
+     3. Functional Colours (WCAG AA Validated)
+     ------------------------------------------------------------------------ */
+  --by-color-success: #207A52;
+  --by-color-success-bg: #EAF6F0;
+  --by-color-success-border: #B5DFCA;
+
+  --by-color-warning: #8A5600;
+  --by-color-warning-bg: #FCF4E6;
+  --by-color-warning-border: #EDD09D;
+
+  --by-color-error: #B42318;
+  --by-color-error-hover: #961D14;
+  --by-color-error-active: #7A1710;
+  --by-color-error-bg: #FDEEEC;
+  --by-color-error-border: #F2C0BB;
+
+  --by-color-info: #176B87;
+  --by-color-info-bg: #EAF4F8;
+  --by-color-info-border: #B2D6E3;
+
+  /* Selective Brand Accent Surfaces (paired exclusively with Deep Forest text) */
+  --by-surface-sage-soft: #DCE8E1;
+  --by-surface-tangerine-soft: #FBE6CE;
+  --by-surface-lime-soft: #EEF9C0;
+
+  /* ------------------------------------------------------------------------
+     4. Typography Tokens
+     Headings & Brand Statements: Space Grotesk
+     Body, Navigation, Forms & UI: Inter
+     ------------------------------------------------------------------------ */
+  --by-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --by-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --by-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Font Weights (restrained set) */
+  --by-weight-regular: 400;
+  --by-weight-medium: 500;
+  --by-weight-semibold: 600;
+  --by-weight-bold: 700;
+
+  /* Responsive Type Scale */
+  --by-text-display-size: clamp(2.25rem, 4.2vw, 3.5rem);      /* 36px -> 56px */
+  --by-text-display-lh: 1.08;
+  --by-text-display-ls: -0.03em;
+
+  --by-text-h1-size: clamp(1.875rem, 3.1vw, 2.75rem);         /* 30px -> 44px */
+  --by-text-h1-lh: 1.14;
+  --by-text-h1-ls: -0.025em;
+
+  --by-text-h2-size: clamp(1.5rem, 2.2vw, 2rem);              /* 24px -> 32px */
+  --by-text-h2-lh: 1.2;
+  --by-text-h2-ls: -0.02em;
+
+  --by-text-h3-size: clamp(1.25rem, 1.6vw, 1.5rem);           /* 20px -> 24px */
+  --by-text-h3-lh: 1.28;
+  --by-text-h3-ls: -0.015em;
+
+  --by-text-h4-size: clamp(1.0625rem, 1.2vw, 1.1875rem);      /* 17px -> 19px */
+  --by-text-h4-lh: 1.35;
+  --by-text-h4-ls: -0.01em;
+
+  --by-text-body-lg-size: clamp(1.0625rem, 1.1vw, 1.125rem);  /* 17px -> 18px */
+  --by-text-body-lg-lh: 1.6;
+
+  --by-text-body-size: 1rem;                                  /* 16px */
+  --by-text-body-lh: 1.6;
+
+  --by-text-small-size: 0.875rem;                             /* 14px */
+  --by-text-small-lh: 1.5;
+
+  --by-text-caption-size: 0.75rem;                            /* 12px */
+  --by-text-caption-lh: 1.4;
+  --by-text-caption-ls: 0.01em;
+
+  /* ------------------------------------------------------------------------
+     5. Spacing Tokens (4px base system, 4px through 80px)
+     ------------------------------------------------------------------------ */
+  --by-space-1: 4px;
+  --by-space-2: 8px;
+  --by-space-3: 12px;
+  --by-space-4: 16px;
+  --by-space-5: 20px;
+  --by-space-6: 24px;
+  --by-space-7: 28px;
+  --by-space-8: 32px;
+  --by-space-9: 36px;
+  --by-space-10: 40px;
+  --by-space-12: 48px;
+  --by-space-14: 56px;
+  --by-space-16: 64px;
+  --by-space-18: 72px;
+  --by-space-20: 80px;
+
+  /* ------------------------------------------------------------------------
+     6. Layout & Grid Tokens
+     ------------------------------------------------------------------------ */
+  --by-max-width: 1280px;
+  --by-grid-columns: 4;
+  --by-grid-gutter: 16px;
+  --by-page-padding: 16px;
+
+  /* ------------------------------------------------------------------------
+     7. Corner Radii Tokens
+     ------------------------------------------------------------------------ */
+  --by-radius-sm: 6px;
+  --by-radius-md: 10px;
+  --by-radius-lg: 16px;
+  --by-radius-xl: 24px;
+  --by-radius-pill: 999px;
+
+  /* ------------------------------------------------------------------------
+     8. Elevation / Subtle Shadows
+     ------------------------------------------------------------------------ */
+  --by-shadow-xs: 0 1px 2px rgba(21, 29, 26, 0.05);
+  --by-shadow-sm: 0 2px 6px rgba(21, 29, 26, 0.06), 0 1px 2px rgba(21, 29, 26, 0.04);
+  --by-shadow-md: 0 8px 20px rgba(21, 29, 26, 0.08), 0 2px 6px rgba(21, 29, 26, 0.04);
+  --by-shadow-lg: 0 18px 40px rgba(21, 29, 26, 0.14), 0 4px 12px rgba(21, 29, 26, 0.06);
+
+  /* ------------------------------------------------------------------------
+     9. Motion & Z-Index
+     ------------------------------------------------------------------------ */
+  --by-duration-fast: 120ms;
+  --by-duration-base: 180ms;
+  --by-duration-slow: 260ms;
+  --by-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --by-z-base: 1;
+  --by-z-sticky: 20;
+  --by-z-dropdown: 40;
+  --by-z-drawer: 50;
+  --by-z-modal: 60;
+  --by-z-toast: 70;
+  --by-z-tooltip: 80;
+}
+
+/* Mobile wide (400px+): 20px page padding */
+@media (min-width: 400px) {
+  :root {
+    --by-page-padding: 20px;
+  }
+}
+
+/* Tablet (640px - 1023px): 8 columns, 24px–32px page padding */
+@media (min-width: 640px) {
+  :root {
+    --by-grid-columns: 8;
+    --by-grid-gutter: 20px;
+    --by-page-padding: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --by-page-padding: 32px;
+  }
+}
+
+/* Desktop (1024px+): 12 columns, 40px–64px page padding */
+@media (min-width: 1024px) {
+  :root {
+    --by-grid-columns: 12;
+    --by-grid-gutter: 24px;
+    --by-page-padding: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --by-page-padding: 64px;
+  }
+}
