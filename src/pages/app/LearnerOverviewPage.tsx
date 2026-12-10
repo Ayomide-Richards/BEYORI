@@ -118,54 +118,51 @@ export const LearnerOverviewPage: React.FC = () => {
     <div className="by-stack" style={{ ['--by-stack-gap' as string]: '32px' }}>
       {/* Welcome Banner */}
       <section className="overview-welcome by-surface-dark" data-surface="dark">
-        <div className="by-stack" style={{ ['--by-stack-gap' as string]: '10px' }}>
-          <div className="by-cluster">
+        <div className="by-stack" style={{ ['--by-stack-gap' as string]: '10px', flex: '1 1 auto' }}>
+          <div className="by-cluster" style={{ alignItems: 'center' }}>
             <Badge variant="lime">
               {getTimeGreeting()}, {firstName}
             </Badge>
             {isDemoAccount && <Badge variant="neutral">Demo Account</Badge>}
+            {isDemoAccount && (
+              <Button
+                variant="ghost"
+                size="sm"
+                loading={resettingDemo}
+                loadingText="Resetting…"
+                leftIcon={<RotateCcw size={14} strokeWidth={1.75} />}
+                onClick={async () => {
+                  setResettingDemo(true);
+                  await resetDemoAccount();
+                  setResettingDemo(false);
+                  pushToast({
+                    title: 'Demo learner reset',
+                    message: 'Restored sample courses, certificate, and progress for Alex Rivera.',
+                    tone: 'success',
+                  });
+                }}
+              >
+                Reset Demo
+              </Button>
+            )}
           </div>
           <h2 className="by-type-h1">Welcome back, {firstName}.</h2>
           <p
             className="by-type-body"
-            style={{ margin: 0, maxWidth: '56ch', color: 'var(--by-text-inverse-muted)' }}
+            style={{ margin: 0, maxWidth: '52ch', color: 'var(--by-text-inverse-muted)' }}
           >
             Every step forward brings you closer to what you want to become.
           </p>
         </div>
 
-        <div className="by-cluster">
-          <Button
-            variant="accent"
-            rightIcon={<ArrowRight size={16} strokeWidth={1.75} />}
-            onClick={() => navigate('/app/discover')}
-          >
-            Discover Courses
-          </Button>
-          <Button variant="secondary" onClick={() => navigate('/app/paths')}>
-            Learning Paths
-          </Button>
-          {isDemoAccount && (
-            <Button
-              variant="secondary"
-              size="md"
-              loading={resettingDemo}
-              loadingText="Resetting…"
-              leftIcon={<RotateCcw size={14} strokeWidth={1.75} />}
-              onClick={async () => {
-                setResettingDemo(true);
-                await resetDemoAccount();
-                setResettingDemo(false);
-                pushToast({
-                  title: 'Demo learner reset',
-                  message: 'Restored sample courses, certificate, and progress for Alex Rivera.',
-                  tone: 'success',
-                });
-              }}
-            >
-              Reset Demo
-            </Button>
-          )}
+        <div className="overview-welcome__media" aria-hidden="true">
+          <img
+            src="/images/dashboard-welcome-art.png"
+            alt=""
+            className="overview-welcome__art"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </section>
 
@@ -477,15 +474,13 @@ export const LearnerOverviewPage: React.FC = () => {
         </>
       )}
 
-      <hr className="by-divider" />
-
       {/* Recommended For You (Based on Onboarding Preferences) */}
       <section className="by-stack" style={{ ['--by-stack-gap' as string]: '20px' }}>
         <div className="by-cluster" style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <div>
             <h2 className="by-type-h2">Recommended for you</h2>
             <p className="by-type-small by-text-muted" style={{ margin: '4px 0 0' }}>
-              Matched to your onboarding interests, learning goals, and experience level.
+              Matched to your interests, learning goals, and experience level.
             </p>
           </div>
           <Button
@@ -502,53 +497,57 @@ export const LearnerOverviewPage: React.FC = () => {
             <div
               key={course.slug}
               className="by-col-span-4 by-md-col-span-4 by-lg-col-span-4 by-stack"
-              style={{ ['--by-stack-gap' as string]: '8px' }}
+              style={{ ['--by-stack-gap' as string]: '10px' }}
             >
+              <div style={{ flex: '1 1 auto', display: 'flex', flexDirection: 'column' }}>
+                <CourseCard course={course} />
+              </div>
               <span className="onboarding-rec-reason">
                 <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
                 <span>{reason}</span>
               </span>
-              <CourseCard course={course} />
             </div>
           ))}
         </div>
 
         {recommendations.paths.length > 0 && (
-          <div className="by-grid" style={{ marginTop: 4 }}>
+          <div className="by-grid" style={{ marginTop: 8 }}>
             {recommendations.paths.map(({ path, reason }) => (
               <div
                 key={path.slug}
                 className="by-col-span-4 by-md-col-span-4 by-lg-col-span-6 by-stack"
-                style={{ ['--by-stack-gap' as string]: '8px' }}
+                style={{ ['--by-stack-gap' as string]: '10px' }}
               >
+                <div style={{ flex: '1 1 auto', display: 'flex', flexDirection: 'column' }}>
+                  <Link to={`/paths/${path.slug}`} className="path-catalog-card">
+                    <div className="by-stack" style={{ ['--by-stack-gap' as string]: '10px' }}>
+                      <div className="by-cluster" style={{ justifyContent: 'space-between' }}>
+                        <Badge variant="forest">{path.level}</Badge>
+                        <span className="by-type-caption by-text-muted">{path.accentLabel}</span>
+                      </div>
+                      <h3 className="by-type-h4">{path.title}</h3>
+                      <p className="by-type-small by-text-muted" style={{ margin: 0 }}>
+                        {path.description}
+                      </p>
+                    </div>
+                    <div className="path-catalog-card__footer">
+                      <span className="by-cluster by-type-caption by-text-muted">
+                        <Clock size={14} strokeWidth={1.75} aria-hidden="true" />
+                        <span>
+                          {path.courses.length} courses · {path.estimatedDuration}
+                        </span>
+                      </span>
+                      <span className="by-cluster by-type-small" style={{ fontWeight: 600 }}>
+                        <span>View Path</span>
+                        <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                </div>
                 <span className="onboarding-rec-reason">
                   <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
                   <span>{reason}</span>
                 </span>
-                <Link to={`/paths/${path.slug}`} className="path-catalog-card">
-                  <div className="by-stack" style={{ ['--by-stack-gap' as string]: '10px' }}>
-                    <div className="by-cluster" style={{ justifyContent: 'space-between' }}>
-                      <Badge variant="forest">{path.level}</Badge>
-                      <span className="by-type-caption by-text-muted">{path.accentLabel}</span>
-                    </div>
-                    <h3 className="by-type-h4">{path.title}</h3>
-                    <p className="by-type-small by-text-muted" style={{ margin: 0 }}>
-                      {path.description}
-                    </p>
-                  </div>
-                  <div className="path-catalog-card__footer">
-                    <span className="by-cluster by-type-caption by-text-muted">
-                      <Clock size={14} strokeWidth={1.75} aria-hidden="true" />
-                      <span>
-                        {path.courses.length} courses · {path.estimatedDuration}
-                      </span>
-                    </span>
-                    <span className="by-cluster by-type-small" style={{ fontWeight: 600 }}>
-                      <span>View Path</span>
-                      <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
               </div>
             ))}
           </div>
