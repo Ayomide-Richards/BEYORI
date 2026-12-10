@@ -490,7 +490,6 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
             to="/dashboard"
             aria-label="BEYORI overview"
             className="player-topbar__brand"
-            style={{ display: 'inline-flex', flexShrink: 0 }}
           >
             <BeyoriMark variant="primary-light" framed={false} size={28} />
           </Link>
@@ -541,11 +540,13 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
           <Button
             variant={tutorOpen ? 'accent' : 'secondary'}
             size="sm"
+            className="player-topbar__action-btn"
+            aria-label="AI Helper"
             aria-expanded={tutorOpen}
             leftIcon={<Sparkles size={14} strokeWidth={1.75} />}
             onClick={() => setTutorOpen((prev) => !prev)}
           >
-            AI Helper
+            <span className="player-topbar__btn-label">AI Helper</span>
           </Button>
 
           {/* Desktop Sidebar Collapse Toggle (>= 1080px only) */}
@@ -571,11 +572,13 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
             <Button
               variant="secondary"
               size="sm"
+              className="player-topbar__action-btn"
+              aria-label="Curriculum"
               aria-expanded={mobileCurriculumOpen}
               leftIcon={<ListChecks size={15} strokeWidth={1.75} />}
               onClick={() => setMobileCurriculumOpen(true)}
             >
-              Curriculum
+              <span className="player-topbar__btn-label">Curriculum</span>
             </Button>
           </span>
         </div>
