@@ -8,7 +8,7 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
-import { Badge, BeyoriLogo, Button, ProgressBar, useToast } from '../design-system';
+import { Badge, BeyoriLogo, Button, useToast } from '../design-system';
 import { CATEGORIES, getCourseBySlug, getPathBySlug } from '../data/catalog';
 import {
   EXPERIENCE_LEVEL_OPTIONS,
@@ -173,16 +173,6 @@ export const OnboardingPage: React.FC = () => {
             <BeyoriLogo variant="primary-dark" size="sm" />
           </Link>
 
-          <div style={{ flex: '0 1 260px', width: '100%' }}>
-            <ProgressBar
-              label={`Step ${step} of ${TOTAL_STEPS}`}
-              value={(step / TOTAL_STEPS) * 100}
-              showValue={false}
-              tone="forest"
-              size="sm"
-            />
-          </div>
-
           <Button
             variant="ghost"
             size="sm"
@@ -245,13 +235,14 @@ export const OnboardingPage: React.FC = () => {
                   })}
                 </div>
 
-                <div className="onboarding-actions">
+                <div className="onboarding-actions onboarding-actions--step1">
                   <Button variant="ghost" onClick={() => setStep(2)}>
                     Skip this step
                   </Button>
                   <Button
                     variant="primary"
                     size="lg"
+                    className="onboarding-actions__primary"
                     rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
                     onClick={() => setStep(2)}
                   >
@@ -316,20 +307,18 @@ export const OnboardingPage: React.FC = () => {
                   >
                     Back
                   </Button>
-                  <div className="by-cluster">
+                  <div className="by-cluster onboarding-actions__group">
                     <Button variant="ghost" onClick={() => setStep(3)}>
                       Skip this step
                     </Button>
                     <Button
                       variant="primary"
                       size="lg"
+                      className="onboarding-actions__primary"
                       rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
                       onClick={() => setStep(3)}
                     >
                       Continue
-                      {onboarding.interests.length > 0
-                        ? ` (${onboarding.interests.length} selected)`
-                        : ''}
                     </Button>
                   </div>
                 </div>
@@ -385,18 +374,18 @@ export const OnboardingPage: React.FC = () => {
                   >
                     Back
                   </Button>
-                  <div className="by-cluster">
+                  <div className="by-cluster onboarding-actions__group">
                     <Button variant="ghost" onClick={() => setStep(4)}>
                       Skip this step
                     </Button>
                     <Button
                       variant="primary"
                       size="lg"
+                      className="onboarding-actions__primary"
                       rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
                       onClick={() => setStep(4)}
                     >
                       Continue
-                      {onboarding.goals.length > 0 ? ` (${onboarding.goals.length} selected)` : ''}
                     </Button>
                   </div>
                 </div>
@@ -407,10 +396,9 @@ export const OnboardingPage: React.FC = () => {
             {step === 4 && (
               <>
                 <div className="by-stack" style={{ ['--by-stack-gap' as string]: '10px' }}>
-                  <div className="by-cluster">
-                    <Badge variant="lime">Step 4 of 5 · Experience level</Badge>
-                    <Badge variant="neutral">Optional</Badge>
-                  </div>
+                  <Badge variant="lime" style={{ width: 'fit-content' }}>
+                    Step 4 of 5 · Experience level
+                  </Badge>
                   <h1 className="by-type-h1">
                     How would you describe your current experience?
                   </h1>
@@ -460,7 +448,7 @@ export const OnboardingPage: React.FC = () => {
                   >
                     Back
                   </Button>
-                  <div className="by-cluster">
+                  <div className="by-cluster onboarding-actions__group">
                     <Button
                       variant="ghost"
                       onClick={() => {
@@ -473,6 +461,7 @@ export const OnboardingPage: React.FC = () => {
                     <Button
                       variant="primary"
                       size="lg"
+                      className="onboarding-actions__primary"
                       rightIcon={<ArrowRight size={17} strokeWidth={1.75} />}
                       onClick={() => setStep(5)}
                     >
@@ -487,49 +476,36 @@ export const OnboardingPage: React.FC = () => {
             {step === 5 && (
               <>
                 <div
-                  className="by-cluster"
-                  style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}
+                  className="by-stack"
+                  style={{ ['--by-stack-gap' as string]: '10px', maxWidth: '64ch' }}
                 >
-                  <div
-                    className="by-stack"
-                    style={{ ['--by-stack-gap' as string]: '10px', maxWidth: '64ch' }}
-                  >
-                    <Badge variant="lime" style={{ width: 'fit-content' }}>
-                      Step 5 of 5 · Tailored for you
-                    </Badge>
-                    <h1 className="by-type-h1">Your starting recommendations</h1>
-                    <p className="by-type-body by-text-muted" style={{ margin: 0 }}>
-                      Based on your interests, goals, and experience level, here are free courses
-                      and guided paths to help you begin. You can open any item now or continue to
-                      BEYORI.
-                    </p>
-                  </div>
-
-                  <Button
-                    variant="accent"
-                    size="lg"
-                    rightIcon={<ArrowRight size={18} strokeWidth={1.75} />}
-                    onClick={() => handleFinish(false)}
-                  >
-                    Continue to BEYORI
-                  </Button>
+                  <Badge variant="lime" style={{ width: 'fit-content' }}>
+                    Step 5 of 5 · Tailored for you
+                  </Badge>
+                  <h1 className="by-type-h1">Your starting recommendations</h1>
+                  <p className="by-type-body by-text-muted" style={{ margin: 0 }}>
+                    Based on your interests, goals, and experience level, here are free courses
+                    and guided paths to help you begin. You can open any item now or continue to
+                    BEYORI.
+                  </p>
                 </div>
 
                 {/* Recommended Courses */}
-                <div className="by-stack" style={{ ['--by-stack-gap' as string]: '16px' }}>
-                  <h2 className="by-type-h2">Recommended courses</h2>
+                <div className="by-stack" style={{ ['--by-stack-gap' as string]: '20px' }}>
+                  <div className="onboarding-section-header">
+                    <h2 className="by-type-h2">Recommended courses</h2>
+                    <Button variant="secondary" size="sm" onClick={() => setStep(2)}>
+                      Update Interests
+                    </Button>
+                  </div>
                   <div className="by-grid">
                     {recommendations.courses.map(({ course, reason }) => (
                       <div
                         key={course.slug}
-                        className="by-col-span-4 by-md-col-span-4 by-lg-col-span-4 by-stack"
-                        style={{ ['--by-stack-gap' as string]: '8px' }}
+                        className="by-col-span-4 by-md-col-span-4 by-lg-col-span-4 onboarding-rec-item"
                       >
-                        <span className="onboarding-rec-reason">
-                          <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
-                          <span>{reason}</span>
-                        </span>
                         <div
+                          className="onboarding-rec-card-slot"
                           onClick={(event) => {
                             if (
                               !event.metaKey &&
@@ -541,10 +517,13 @@ export const OnboardingPage: React.FC = () => {
                               completeOnboarding({ skipped: false });
                             }
                           }}
-                          style={{ height: '100%' }}
                         >
                           <CourseCard course={course} />
                         </div>
+                        <span className="onboarding-rec-reason">
+                          <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
+                          <span>{reason}</span>
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -557,16 +536,11 @@ export const OnboardingPage: React.FC = () => {
                     {recommendations.paths.map(({ path, reason }) => (
                       <div
                         key={path.slug}
-                        className="by-col-span-4 by-md-col-span-4 by-lg-col-span-6 by-stack"
-                        style={{ ['--by-stack-gap' as string]: '8px' }}
+                        className="by-col-span-4 by-md-col-span-4 by-lg-col-span-6 onboarding-rec-item"
                       >
-                        <span className="onboarding-rec-reason">
-                          <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
-                          <span>{reason}</span>
-                        </span>
                         <Link
                           to={`/paths/${path.slug}`}
-                          className="path-catalog-card"
+                          className="path-catalog-card onboarding-rec-card-slot"
                           onClick={(event) => {
                             if (
                               !event.metaKey &&
@@ -616,14 +590,19 @@ export const OnboardingPage: React.FC = () => {
                             </span>
                           </div>
                         </Link>
+                        <span className="onboarding-rec-reason">
+                          <Sparkles size={13} strokeWidth={2} aria-hidden="true" />
+                          <span>{reason}</span>
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="onboarding-actions">
+                <div className="onboarding-actions onboarding-actions--step5">
                   <Button
                     variant="secondary"
+                    className="onboarding-actions__back"
                     leftIcon={<ArrowLeft size={16} strokeWidth={1.75} />}
                     onClick={() => setStep(4)}
                   >
@@ -632,6 +611,7 @@ export const OnboardingPage: React.FC = () => {
                   <Button
                     variant="primary"
                     size="lg"
+                    className="onboarding-actions__primary"
                     rightIcon={<ArrowRight size={18} strokeWidth={1.75} />}
                     onClick={() => handleFinish(false)}
                   >

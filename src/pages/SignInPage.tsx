@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, ArrowRight, Mail, RotateCcw, Sparkles } from 'lucide-react';
+import { AlertCircle, ArrowRight, Mail } from 'lucide-react';
 import { Button, Input, useToast } from '../design-system';
 import { useLearning } from '../context/LearningContext';
 import { getCourseBySlug, getPathBySlug } from '../data/catalog';
@@ -13,12 +13,9 @@ export const SignInPage: React.FC = () => {
   const {
     isAuthenticated,
     hasCompletedOnboarding,
-    hasDemoAccountData,
     pendingIntent,
     setPendingIntent,
     signIn,
-    enterDemoAccount,
-    resetDemoAccount,
   } = useLearning();
 
   const urlIntent = parseIntentFromUrl(location.params);
@@ -57,7 +54,6 @@ export const SignInPage: React.FC = () => {
   const [passwordError, setPasswordError] = useState<string | undefined>();
   const [formError, setFormError] = useState<string | undefined>();
   const [submitting, setSubmitting] = useState(false);
-  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleClearIntent = () => {
     setPendingIntent(null);
@@ -149,15 +145,6 @@ export const SignInPage: React.FC = () => {
       <div className="by-stack" style={{ ['--by-stack-gap' as string]: '22px' }}>
         <div className="by-stack" style={{ ['--by-stack-gap' as string]: '6px' }}>
           <h1 className="by-type-h2">Sign in to BEYORI</h1>
-          <p className="by-type-small by-text-muted" style={{ margin: 0 }}>
-            New here?{' '}
-            <Link
-              to={`/get-started${switchQuery}`}
-              style={{ fontWeight: 600, color: 'var(--by-text-primary)' }}
-            >
-              Create a free account
-            </Link>
-          </p>
         </div>
 
         {formError && (
@@ -220,7 +207,12 @@ export const SignInPage: React.FC = () => {
             <Link
               to="/forgot-password"
               className="by-type-small"
-              style={{ fontWeight: 500, color: 'var(--by-text-primary)' }}
+              style={{
+                fontWeight: 500,
+                color: 'var(--by-text-primary)',
+                textDecoration: 'underline',
+                textUnderlineOffset: '2px',
+              }}
             >
               Forgot password?
             </Link>
@@ -239,84 +231,11 @@ export const SignInPage: React.FC = () => {
           </Button>
         </form>
 
-        <div
-          className="by-stack"
-          style={{
-            ['--by-stack-gap' as string]: '10px',
-            padding: '16px',
-            backgroundColor: 'var(--by-bg-app)',
-            border: '1px solid var(--by-border)',
-            borderRadius: 'var(--by-radius-md)',
-          }}
-        >
-          <div className="by-stack" style={{ ['--by-stack-gap' as string]: '4px' }}>
-            <strong className="by-type-small">Judging or exploring BEYORI?</strong>
-            <span className="by-type-caption by-text-muted">
-              Sign into the clearly labelled <strong>Demo Learner Account</strong> (Alex Rivera)
-              pre-populated with a course in progress, a newly enrolled course, a completed course
-              with an earned certificate, a joined learning path, notifications, and milestones.
-              Ordinary new accounts always start blank.
-            </span>
-          </div>
-          <div className="by-cluster" style={{ ['--by-cluster-gap' as string]: '10px' }}>
-            <Button
-              variant="accent"
-              size="sm"
-              loading={demoLoading}
-              loadingText="Opening demo…"
-              leftIcon={<Sparkles size={15} strokeWidth={1.75} />}
-              onClick={async () => {
-                if (demoLoading) return;
-                setDemoLoading(true);
-                const demoRes = await enterDemoAccount(effectiveIntent);
-                setDemoLoading(false);
-                if (demoRes.completedIntent) {
-                  pushToast({
-                    title: 'Demo Learner Account active',
-                    message: 'Returned to your selected page as Alex Rivera.',
-                    tone: 'info',
-                  });
-                  navigate(demoRes.completedIntent.returnTo);
-                } else {
-                  pushToast({
-                    title: 'Demo Learner Account active',
-                    message: 'Exploring sample learner data for Alex Rivera.',
-                    tone: 'info',
-                  });
-                  navigate('/dashboard');
-                }
-              }}
-            >
-              Try Demo Learner Account
-            </Button>
-
-            {hasDemoAccountData && (
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={demoLoading}
-                leftIcon={<RotateCcw size={14} strokeWidth={1.75} />}
-                onClick={async () => {
-                  setDemoLoading(true);
-                  await resetDemoAccount();
-                  setDemoLoading(false);
-                  pushToast({
-                    title: 'Demo data reset',
-                    message:
-                      'Alex Rivera’s sample progress has been restored without affecting other accounts.',
-                    tone: 'success',
-                  });
-                }}
-              >
-                Reset Demo Data
-              </Button>
-            )}
-          </div>
-        </div>
-
-        <p className="auth-prototype-note" style={{ margin: 0 }}>
-          Prototype notice: Sign-in uses simulated browser-side authentication rather than a
-          production server. Register first if you have not yet created a local account.
+        <p className="auth-switch-prompt by-type-small by-text-muted">
+          New here?{' '}
+          <Link to={`/get-started${switchQuery}`} className="auth-switch-prompt__link">
+            Create a free account
+          </Link>
         </p>
       </div>
     </AuthLayout>

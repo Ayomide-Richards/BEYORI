@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, ArrowRight, Check, Mail, Sparkles, User } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Mail, User } from 'lucide-react';
 import { Button, Input, useToast } from '../design-system';
 import { useLearning } from '../context/LearningContext';
 import { validateEmailFormat, validatePasswordStrength } from '../utils/authCrypto';
@@ -25,7 +25,6 @@ export const SignUpPage: React.FC = () => {
     pendingIntent,
     setPendingIntent,
     register,
-    enterDemoAccount,
   } = useLearning();
 
   const urlIntent = parseIntentFromUrl(location.params);
@@ -57,7 +56,6 @@ export const SignUpPage: React.FC = () => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleClearIntent = () => {
     setPendingIntent(null);
@@ -135,21 +133,13 @@ export const SignUpPage: React.FC = () => {
     <AuthLayout
       panelHeadline="Start building skills that move you forward."
       panelBody="Create a free BEYORI account to enrol in courses, follow structured learning paths, and track your progress across sessions."
+      showPanelLogo={false}
       activeIntent={effectiveIntent}
       onClearIntent={handleClearIntent}
     >
       <div className="by-stack" style={{ ['--by-stack-gap' as string]: '22px' }}>
         <div className="by-stack" style={{ ['--by-stack-gap' as string]: '6px' }}>
           <h1 className="by-type-h2">Create your free account</h1>
-          <p className="by-type-small by-text-muted" style={{ margin: 0 }}>
-            Already have an account?{' '}
-            <Link
-              to={`/sign-in${switchQuery}`}
-              style={{ fontWeight: 600, color: 'var(--by-text-primary)' }}
-            >
-              Sign in
-            </Link>
-          </p>
         </div>
 
         {errors.form && (
@@ -266,10 +256,7 @@ export const SignUpPage: React.FC = () => {
                   if (errors.terms) setErrors((prev) => ({ ...prev, terms: undefined }));
                 }}
               />
-              <span>
-                I agree to BEYORI&apos;s Terms of Use and understand this competition prototype
-                stores simulated account data locally in my browser.
-              </span>
+              <span>I agree to BEYORI&apos;s Terms of Use.</span>
             </label>
             {errors.terms && (
               <p id="signup-terms-error" className="by-field__error" role="alert">
@@ -292,46 +279,11 @@ export const SignUpPage: React.FC = () => {
           </Button>
         </form>
 
-        <div
-          className="by-cluster"
-          style={{
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '14px 16px',
-            backgroundColor: 'var(--by-bg-app)',
-            border: '1px solid var(--by-border)',
-            borderRadius: 'var(--by-radius-md)',
-          }}
-        >
-          <span className="by-type-caption by-text-muted">
-            Want to preview with pre-populated sample progress first?
-          </span>
-          <Button
-            variant="accent"
-            size="sm"
-            loading={demoLoading}
-            loadingText="Opening demo…"
-            leftIcon={<Sparkles size={14} strokeWidth={1.75} />}
-            onClick={async () => {
-              if (demoLoading) return;
-              setDemoLoading(true);
-              const demoRes = await enterDemoAccount(effectiveIntent);
-              setDemoLoading(false);
-              pushToast({
-                title: 'Demo Learner Account active',
-                message: 'Exploring sample learner data for Alex Rivera.',
-                tone: 'info',
-              });
-              navigate(demoRes.completedIntent ? demoRes.completedIntent.returnTo : '/dashboard');
-            }}
-          >
-            Try Demo Account
-          </Button>
-        </div>
-
-        <p className="auth-prototype-note" style={{ margin: 0 }}>
-          Prototype notice: Authentication is simulated locally in your browser using salted
-          SHA-256 hashing (no raw passwords are stored). Do not reuse a real-world password.
+        <p className="auth-switch-prompt by-type-small by-text-muted">
+          Already have an account?{' '}
+          <Link to={`/sign-in${switchQuery}`} className="auth-switch-prompt__link">
+            Sign in
+          </Link>
         </p>
       </div>
     </AuthLayout>

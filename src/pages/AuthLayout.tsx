@@ -146,6 +146,7 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
 export interface AuthLayoutProps {
   panelHeadline: string;
   panelBody: string;
+  showPanelLogo?: boolean;
   activeIntent?: PendingEnrolmentIntent | null;
   onClearIntent?: () => void;
   children: React.ReactNode;
@@ -154,6 +155,7 @@ export interface AuthLayoutProps {
 export const AuthLayout: React.FC<AuthLayoutProps> = ({
   panelHeadline,
   panelBody,
+  showPanelLogo = true,
   activeIntent = null,
   onClearIntent,
   children,
@@ -169,7 +171,9 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
               className="by-stack"
               style={{ ['--by-stack-gap' as string]: '20px', position: 'relative', zIndex: 2 }}
             >
-              <BeyoriLogo variant="primary-light" size="sm" showTagline />
+              {showPanelLogo && (
+                <BeyoriLogo variant="primary-light" size="sm" showTagline />
+              )}
               <p className="by-type-h1" style={{ margin: '8px 0 0' }}>
                 {panelHeadline}
               </p>

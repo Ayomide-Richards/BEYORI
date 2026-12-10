@@ -4,7 +4,13 @@
    ========================================================================== */
 
 .auth-page {
-  padding-block: var(--by-space-10) var(--by-space-16);
+  padding-block: var(--by-space-6) var(--by-space-12);
+}
+
+@media (min-width: 640px) {
+  .auth-page {
+    padding-block: var(--by-space-10) var(--by-space-16);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -16,8 +22,16 @@
 .auth-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--by-space-8);
+  gap: var(--by-space-6);
   align-items: start;
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .auth-grid {
+    max-width: 680px;
+    margin-inline: auto;
+    gap: var(--by-space-8);
+  }
 }
 
 @media (min-width: 960px) {
@@ -33,11 +47,19 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--by-space-8);
-  padding: var(--by-space-8);
+  gap: var(--by-space-5);
+  padding: var(--by-space-6);
   background-color: var(--by-brand-deep-forest);
-  border-radius: var(--by-radius-xl);
+  border-radius: var(--by-radius-lg);
   color: var(--by-brand-soft-chalk);
+}
+
+@media (min-width: 640px) {
+  .auth-brand-panel {
+    gap: var(--by-space-8);
+    padding: var(--by-space-8);
+    border-radius: var(--by-radius-xl);
+  }
 }
 
 @media (min-width: 960px) {
@@ -51,8 +73,17 @@
   position: absolute;
   right: -28px;
   bottom: -28px;
-  opacity: 0.08;
+  opacity: 0.06;
+  transform: scale(0.72);
+  transform-origin: bottom right;
   pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .auth-brand-panel__motif {
+    opacity: 0.08;
+    transform: none;
+  }
 }
 
 .auth-intent-card {
@@ -101,13 +132,14 @@
 .auth-form-card {
   background-color: var(--by-bg-card);
   border: 1px solid var(--by-border);
-  border-radius: var(--by-radius-xl);
-  padding: var(--by-space-6);
+  border-radius: var(--by-radius-lg);
+  padding: var(--by-space-5);
   box-shadow: var(--by-shadow-xs);
 }
 
 @media (min-width: 640px) {
   .auth-form-card {
+    border-radius: var(--by-radius-xl);
     padding: var(--by-space-8) var(--by-space-10);
   }
 }
@@ -129,14 +161,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 36px;
   margin-right: 4px;
   border: 0;
   border-radius: var(--by-radius-sm);
   background: transparent;
   color: var(--by-text-muted);
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .auth-pw-toggle {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 .auth-pw-toggle:hover {
@@ -229,6 +268,22 @@
   color: var(--by-text-muted);
 }
 
+.auth-switch-prompt {
+  margin: 0;
+  text-align: center;
+}
+
+.auth-switch-prompt__link {
+  font-weight: var(--by-weight-semibold);
+  color: var(--by-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-switch-prompt__link:hover {
+  color: var(--by-brand-deep-forest);
+}
+
 /* ==========================================================================
    Onboarding Progressive Flow
    ========================================================================== */
@@ -250,24 +305,29 @@
 
 .onboarding-header__inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--by-space-3) var(--by-space-4);
-  min-height: 68px;
+  gap: var(--by-space-3);
+  min-height: 60px;
   padding-block: var(--by-space-2);
 }
 
-@media (max-width: 639px) {
-  .onboarding-header__inner > :nth-child(2) {
-    order: 3;
-    flex: 1 0 100% !important;
+@media (min-width: 640px) {
+  .onboarding-header__inner {
+    min-height: 68px;
   }
 }
 
 .onboarding-main {
   flex: 1 1 auto;
-  padding-block: var(--by-space-10) var(--by-space-16);
+  padding-block: var(--by-space-6) var(--by-space-12);
+}
+
+@media (min-width: 640px) {
+  .onboarding-main {
+    padding-block: var(--by-space-10) var(--by-space-16);
+  }
 }
 
 .onboarding-stage {
@@ -275,7 +335,13 @@
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--by-space-8);
+  gap: var(--by-space-6);
+}
+
+@media (min-width: 640px) {
+  .onboarding-stage {
+    gap: var(--by-space-8);
+  }
 }
 
 .onboarding-stage--wide {
@@ -310,9 +376,9 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--by-space-4);
+  gap: var(--by-space-3);
   width: 100%;
-  padding: var(--by-space-5) var(--by-space-5);
+  padding: var(--by-space-4);
   background-color: var(--by-bg-card);
   border: 1.5px solid var(--by-border);
   border-radius: var(--by-radius-lg);
@@ -323,6 +389,13 @@
     border-color var(--by-duration-fast) var(--by-ease-standard),
     background-color var(--by-duration-fast) var(--by-ease-standard),
     transform var(--by-duration-fast) var(--by-ease-standard);
+}
+
+@media (min-width: 640px) {
+  .onboarding-option {
+    gap: var(--by-space-4);
+    padding: var(--by-space-5);
+  }
 }
 
 .onboarding-option:hover {
@@ -384,10 +457,70 @@
   border-top: 1px solid var(--by-border);
 }
 
+@media (max-width: 639px) {
+  .onboarding-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--by-space-3);
+    padding-top: var(--by-space-5);
+  }
+
+  .onboarding-actions__group {
+    display: contents;
+  }
+
+  .onboarding-actions__primary {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
+  }
+
+  .onboarding-actions--step1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .onboarding-actions--step5 .onboarding-actions__back {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+.onboarding-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--by-space-3);
+}
+
+@media (min-width: 640px) {
+  .onboarding-section-header {
+    align-items: flex-end;
+  }
+}
+
+.onboarding-rec-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--by-space-2);
+  height: 100%;
+}
+
+.onboarding-rec-card-slot {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.onboarding-rec-card-slot > * {
+  flex: 1 1 auto;
+}
+
 .onboarding-rec-reason {
   display: inline-flex;
   align-items: flex-start;
   gap: 6px;
+  padding-bottom: var(--by-space-2);
   font-size: var(--by-text-caption-size);
   font-weight: var(--by-weight-medium);
   color: var(--by-color-success);
