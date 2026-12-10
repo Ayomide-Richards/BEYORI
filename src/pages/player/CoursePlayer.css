@@ -61,6 +61,14 @@
   flex-shrink: 0;
 }
 
+.player-topbar__back {
+  background-color: rgba(232, 235, 229, 0.1);
+}
+
+.player-topbar__back:hover:not(:disabled) {
+  background-color: rgba(232, 235, 229, 0.18);
+}
+
 .player-topbar__title {
   margin: 0;
   font-family: var(--by-font-display);
@@ -86,6 +94,12 @@
   }
 }
 
+@media (max-width: 479px) {
+  .player-topbar .by-btn--sm {
+    padding-inline: 10px;
+  }
+}
+
 .player-topbar__right {
   display: flex;
   align-items: center;
@@ -94,7 +108,13 @@
 }
 
 @media (min-width: 640px) {
-  .player-topbar__right {
+  @media (max-width: 479px) {
+  .player-topbar .by-btn--sm {
+    padding-inline: 10px;
+  }
+}
+
+.player-topbar__right {
     gap: var(--by-space-3);
   }
 }
@@ -559,6 +579,27 @@
   background-color: var(--by-color-error-bg);
 }
 
+/* Unboxed Resources Item & Assessment Status Banner */
+.player-resource-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--by-space-2);
+}
+
+.quiz-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--by-space-3);
+  padding: var(--by-space-1) 0;
+}
+
+.player-complete-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--by-space-3);
+}
+
 /* Lesson Footer Bar */
 .player-nav-footer {
   display: flex;
@@ -570,6 +611,18 @@
   background-color: var(--by-bg-card);
   border: 1px solid var(--by-border);
   border-radius: var(--by-radius-lg);
+}
+
+@media (max-width: 519px) {
+  .player-nav-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .player-nav-footer > .by-cluster,
+  .player-nav-footer .by-btn {
+    width: 100%;
+  }
 }
 
 @media (min-width: 640px) {
@@ -594,8 +647,45 @@
 
 @media (min-width: 1080px) {
   .player-tutor-drawer {
-    top: 66px;
+    top: 67px;
+    bottom: auto;
+    height: min(533px, calc(100vh - 84px));
+    border-bottom: 1px solid var(--by-border);
   }
+}
+
+.player-tutor-prompt {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--by-radius-md);
+  border: 2px solid var(--by-brand-deep-forest);
+  background-color: #f0f0f0;
+  color: var(--by-text-primary);
+  font-family: var(--by-font-sans);
+  font-size: var(--by-text-small-size);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--by-duration-fast) var(--by-ease-standard);
+}
+
+@media (min-width: 640px) {
+  .player-tutor-prompt {
+    min-height: 0;
+    padding: 8px 12px;
+    font-size: var(--by-text-body-size);
+    line-height: 1.5;
+  }
+}
+
+.player-tutor-prompt:hover {
+  background-color: var(--by-bg-secondary);
+}
+
+.player-tutor-prompt:focus-visible {
+  outline: none;
+  box-shadow: var(--by-focus-ring);
 }
 
 .player-textarea {

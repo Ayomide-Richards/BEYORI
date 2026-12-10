@@ -56,6 +56,7 @@ import { VideoLessonView } from './VideoLessonView';
 import { ReadingLessonView } from './ReadingLessonView';
 import { ActivityLessonView } from './ActivityLessonView';
 import { AssessmentLessonView } from './AssessmentLessonView';
+import type { AssessmentFooterState } from './AssessmentLessonView';
 import './CoursePlayer.css';
 
 const CONTEXTUAL_PROMPTS = [
@@ -218,6 +219,11 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
   const [desktopSidebarVisible, setDesktopSidebarVisible] = useState(true);
   const [tutorOpen, setTutorOpen] = useState(false);
   const [completionModalOpen, setCompletionModalOpen] = useState(false);
+  const [assessmentFooterState, setAssessmentFooterState] = useState<AssessmentFooterState>({
+    reviewMode: false,
+    allAnswered: false,
+    hasPassed: false,
+  });
 
   // Notes state
   const [noteInput, setNoteInput] = useState('');
@@ -497,6 +503,7 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
           <Button
             variant="ghost"
             size="sm"
+            className="player-topbar__back"
             leftIcon={<ArrowLeft size={15} strokeWidth={1.75} />}
             onClick={() => navigate('/app/learning')}
           >
@@ -650,6 +657,9 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
                 key={`${course.slug}-${activeLesson.id}`}
                 lesson={activeLesson}
                 attempts={enrolment.assessmentAttempts?.[activeLesson.id] ?? []}
+                formId="player-assessment-form"
+                hideInlineSubmit
+                onFooterStateChange={setAssessmentFooterState}
                 onSubmitAttempt={handleAssessmentSubmit}
                 onResetAttempts={() => {
                   resetAssessmentAttempts(course.slug, activeLesson.id);
@@ -666,45 +676,50 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
             {activeLesson.resources.length > 0 && (
               <section className="by-stack" style={{ ['--by-stack-gap' as string]: '12px' }}>
                 <h2 className="by-type-h3">Resources &amp; supporting materials</h2>
-                <div className="by-stack" style={{ ['--by-stack-gap' as string]: '10px' }}>
+                <div className="by-stack" style={{ ['--by-stack-gap' as string]: '14px' }}>
                   {activeLesson.resources.map((res) => (
-                    <div key={res.id} className="page-module-row">
-                      <div className="by-cluster" style={{ flexWrap: 'nowrap' }}>
+                    <div key={res.id} className="player-resource-item">
+                      <div className="by-cluster" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}>
                         <FileText
                           size={18}
                           strokeWidth={1.75}
-                          style={{ color: 'var(--by-brand-deep-forest)', flexShrink: 0 }}
+                          style={{ color: 'var(--by-brand-deep-forest)', flexShrink: 0, marginTop: 2 }}
                           aria-hidden="true"
                         />
                         <div className="by-stack" style={{ ['--by-stack-gap' as string]: '2px' }}>
-                          <strong className="by-type-small">{res.title}</strong>
+                          <span className="by-type-small" style={{ fontWeight: 500 }}>
+                            {res.title}
+                          </span>
                           <span className="by-type-caption by-text-muted">
                             {res.fileType} · {res.description}
                           </span>
                         </div>
                       </div>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        leftIcon={<Download size={14} strokeWidth={1.75} />}
-                        onClick={() => {
-                          downloadResourceFile(res);
-                          pushToast({
-                            title: 'Resource downloaded',
-                            message: res.fileName,
-                            tone: 'success',
-                          });
-                        }}
-                      >
-                        Download
-                      </Button>
+                      <div>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          leftIcon={<Download size={14} strokeWidth={1.75} />}
+                          onClick={() => {
+                            downloadResourceFile(res);
+                            pushToast({
+                              title: 'Resource downloaded',
+                              message: res.fileName,
+                              tone: 'success',
+                            });
+                          }}
+                        >
+                          Download
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>
               </section>
             )}
 
-            {/* Private Lesson Notes */}
+            {/* Private Lesson Notes (Shown on reading, video, and practical activity lessons) */}
+            {activeLesson.kind !== 'assessment' && (
             <section className="by-stack" style={{ ['--by-stack-gap' as string]: '12px' }}>
               <div className="by-cluster" style={{ ['--by-cluster-gap' as string]: '8px' }}>
                 <StickyNote size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -794,6 +809,7 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
                 </CardBody>
               </Card>
             </section>
+            )}
 
             {/* Prev/Next Footer Controls */}
             <footer className="player-nav-footer">
@@ -807,7 +823,27 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
               </Button>
 
               <div className="by-cluster">
-                {metrics.status === 'completed' && !nextLesson ? (
+                {activeLesson.kind === 'assessment' && !assessmentFooterState.reviewMode ? (
+                  <Button
+                    type="submit"
+                    form="player-assessment-form"
+                    variant="primary"
+                    disabled={!assessmentFooterState.allAnswered}
+                  >
+                    Submit Assessment
+                  </Button>
+                ) : activeLesson.kind === 'assessment' &&
+                  assessmentFooterState.reviewMode &&
+                  assessmentFooterState.hasPassed &&
+                  metrics.status === 'completed' &&
+                  !nextLesson ? (
+                  <Button
+                    variant="primary"
+                    onClick={() => setCompletionModalOpen(true)}
+                  >
+                    Finish Course
+                  </Button>
+                ) : metrics.status === 'completed' && !nextLesson ? (
                   <Button
                     variant="primary"
                     leftIcon={<Award size={16} strokeWidth={1.75} />}
@@ -1032,12 +1068,7 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
                   <button
                     key={prompt}
                     type="button"
-                    className="filter-chip"
-                    style={{
-                      borderRadius: 'var(--by-radius-md)',
-                      textAlign: 'left',
-                      padding: '8px 12px',
-                    }}
+                    className="player-tutor-prompt"
                     onClick={() => handleAskTutor(prompt)}
                   >
                     {prompt}
@@ -1128,11 +1159,17 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
         }
       >
         <div className="by-stack" style={{ ['--by-stack-gap' as string]: '20px' }}>
-          <div className="auth-alert auth-alert--success" role="status">
-            <CheckCircle2 size={22} strokeWidth={2} style={{ flexShrink: 0, marginTop: 2 }} />
+          <div className="player-complete-status" role="status">
+            <CheckCircle2
+              size={22}
+              strokeWidth={2}
+              style={{ flexShrink: 0, marginTop: 2, color: 'var(--by-brand-deep-forest)' }}
+            />
             <div className="by-stack" style={{ ['--by-stack-gap' as string]: '4px' }}>
-              <strong>Well done! You completed {course.title}.</strong>
-              <span className="by-type-caption" style={{ color: 'inherit' }}>
+              <strong style={{ color: 'var(--by-text-primary)' }}>
+                Well done! You completed {course.title}.
+              </strong>
+              <span className="by-type-caption" style={{ color: 'var(--by-text-primary)' }}>
                 Completed on{' '}
                 {formatDisplayDate(enrolment.completedAt ?? new Date().toISOString())}
                 {courseCert
@@ -1213,7 +1250,7 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
           {/* Related Next Course / Path Recommendation */}
           {joinedRelatedPaths.length === 0 && relatedNextCourses.length > 0 && (
             <div className="by-stack" style={{ ['--by-stack-gap' as string]: '10px' }}>
-              <h3 className="by-type-h4">Recommended next steps</h3>
+              <h3 className="by-type-h4">Recommended courses</h3>
               {relatedNextCourses.map((rec) => (
                 <div key={rec.slug} className="page-module-row">
                   <div className="by-stack" style={{ ['--by-stack-gap' as string]: '2px' }}>
@@ -1230,7 +1267,7 @@ export const CoursePlayerPage: React.FC<{ slug: string }> = ({ slug }) => {
                       navigate(`/courses/${rec.slug}`);
                     }}
                   >
-                    Inspect Course
+                    View Course
                   </Button>
                 </div>
               ))}

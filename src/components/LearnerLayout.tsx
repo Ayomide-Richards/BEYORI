@@ -493,20 +493,6 @@ export const LearnerLayout: React.FC<LearnerLayoutProps> = ({ pageTitle, childre
           {children}
         </main>
       </div>
-
-      {/* Discreet Contextual AI Companion Entry Point */}
-      {currentPath !== '/app/companion' && (
-        <button
-          type="button"
-          className="app-companion-fab"
-          aria-label="Open AI Learning Companion"
-          onClick={() => navigate('/app/companion')}
-        >
-          <span className="app-companion-fab__dot" aria-hidden="true" />
-          <Sparkles size={15} strokeWidth={1.75} aria-hidden="true" />
-          <span>AI Companion</span>
-        </button>
-      )}
     </div>
   );
 };

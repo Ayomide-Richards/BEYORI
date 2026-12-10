@@ -8,7 +8,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { Badge, Button, Card, CardBody } from '../../design-system';
+import { Button, Card, CardBody } from '../../design-system';
 import type { CourseItem } from '../../data/catalog';
 import type { PlayerLessonItem } from '../../data/courseContent';
 
@@ -56,9 +56,6 @@ export const VideoLessonView: React.FC<VideoLessonViewProps> = ({ course, lesson
     return () => window.clearInterval(interval);
   }, [playing, speed, video.durationSeconds]);
 
-  const activeChapter =
-    [...video.chapters].reverse().find((ch) => currentSec >= ch.timeSec) ?? video.chapters[0];
-
   const transcriptIdx = Math.min(
     video.transcript.length - 1,
     Math.floor((currentSec / Math.max(1, video.durationSeconds)) * video.transcript.length)
@@ -84,20 +81,7 @@ export const VideoLessonView: React.FC<VideoLessonViewProps> = ({ course, lesson
         >
           <div className="video-viewport__scrim" aria-hidden="true" />
 
-          <div
-            className="video-viewport__layer by-cluster"
-            style={{ justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <Badge variant="lime">Demo Playback · Simulated Timeline</Badge>
-            {activeChapter && (
-              <span
-                className="by-type-caption"
-                style={{ color: 'var(--by-brand-soft-chalk)' }}
-              >
-                {activeChapter.label}
-              </span>
-            )}
-          </div>
+          <div className="video-viewport__layer" aria-hidden="true" />
 
           <div className="video-viewport__layer" style={{ textAlign: 'center' }}>
             <button
@@ -238,51 +222,27 @@ export const VideoLessonView: React.FC<VideoLessonViewProps> = ({ course, lesson
         </div>
       </div>
 
-      {/* Chapters & Transcript */}
+      {/* Lesson Overview & Transcript */}
       <Card padding="md">
         <CardBody>
           <div className="by-stack" style={{ ['--by-stack-gap' as string]: '16px' }}>
-            <div className="by-cluster" style={{ justifyContent: 'space-between' }}>
+            <div className="by-stack" style={{ ['--by-stack-gap' as string]: '12px' }}>
               <div>
-                <h2 className="by-type-h4">Lesson overview &amp; chapters</h2>
+                <h2 className="by-type-h4">Lesson overview</h2>
                 <p className="by-type-small by-text-muted" style={{ margin: '4px 0 0' }}>
                   {video.summary}
                 </p>
               </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                aria-expanded={showTranscript}
-                onClick={() => setShowTranscript((prev) => !prev)}
-              >
-                {showTranscript ? 'Hide Transcript' : 'Read Full Transcript'}
-              </Button>
-            </div>
-
-            <div className="by-cluster" style={{ ['--by-cluster-gap' as string]: '8px' }}>
-              {video.chapters.map((ch) => {
-                const isActiveChapter = activeChapter?.label === ch.label;
-                return (
-                  <button
-                    key={ch.label}
-                    type="button"
-                    className="filter-chip"
-                    aria-pressed={isActiveChapter}
-                    style={
-                      isActiveChapter
-                        ? {
-                            backgroundColor: 'var(--by-brand-deep-forest)',
-                            borderColor: 'var(--by-brand-deep-forest)',
-                            color: 'var(--by-brand-soft-chalk)',
-                          }
-                        : undefined
-                    }
-                    onClick={() => setCurrentSec(ch.timeSec)}
-                  >
-                    {ch.label}
-                  </button>
-                );
-              })}
+              <div>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  aria-expanded={showTranscript}
+                  onClick={() => setShowTranscript((prev) => !prev)}
+                >
+                  {showTranscript ? 'Hide Transcript' : 'Read Full Transcript'}
+                </Button>
+              </div>
             </div>
 
             <ul className="page-module-list">

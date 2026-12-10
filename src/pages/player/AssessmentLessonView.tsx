@@ -12,9 +12,18 @@ import { Badge, Button, Card, CardBody } from '../../design-system';
 import type { PlayerLessonItem } from '../../data/courseContent';
 import type { AssessmentAttemptRecord } from '../../types/account';
 
+export interface AssessmentFooterState {
+  reviewMode: boolean;
+  allAnswered: boolean;
+  hasPassed: boolean;
+}
+
 export interface AssessmentLessonViewProps {
   lesson: PlayerLessonItem;
   attempts: AssessmentAttemptRecord[];
+  formId?: string;
+  hideInlineSubmit?: boolean;
+  onFooterStateChange?: (state: AssessmentFooterState) => void;
   onSubmitAttempt: (
     attempt: Omit<AssessmentAttemptRecord, 'attemptNumber' | 'submittedAt'>
   ) => void;
@@ -24,6 +33,9 @@ export interface AssessmentLessonViewProps {
 export const AssessmentLessonView: React.FC<AssessmentLessonViewProps> = ({
   lesson,
   attempts,
+  formId = 'assessment-form',
+  hideInlineSubmit = false,
+  onFooterStateChange,
   onSubmitAttempt,
   onResetAttempts,
 }) => {
@@ -47,6 +59,18 @@ export const AssessmentLessonView: React.FC<AssessmentLessonViewProps> = ({
     setReviewMode(Boolean(latest));
     setValidationError(undefined);
   }, [lesson.id]);
+
+  const allAnswered = assessment.questions.every((q) => {
+    const ans = answers[q.id];
+    if (q.type === 'short-answer') {
+      return typeof ans === 'string' && ans.trim().length >= 12;
+    }
+    return Array.isArray(ans) && ans.length > 0;
+  });
+
+  useEffect(() => {
+    onFooterStateChange?.({ reviewMode, allAnswered, hasPassed });
+  }, [reviewMode, allAnswered, hasPassed, onFooterStateChange]);
 
   const selectSingle = (qId: string, idx: number) => {
     if (reviewMode) return;
@@ -154,28 +178,31 @@ export const AssessmentLessonView: React.FC<AssessmentLessonViewProps> = ({
 
       {/* Score Banner after Submission */}
       {reviewMode && latestAttempt && (
-        <div
-          className={`auth-alert ${
-            latestAttempt.passed ? 'auth-alert--success' : 'auth-alert--error'
-          }`}
-          role="status"
-        >
+        <div className="quiz-status-banner" role="status">
           {latestAttempt.passed ? (
-            <CheckCircle2 size={20} strokeWidth={2} style={{ flexShrink: 0, marginTop: 1 }} />
+            <CheckCircle2
+              size={20}
+              strokeWidth={2}
+              style={{ flexShrink: 0, marginTop: 2, color: 'var(--by-brand-deep-forest)' }}
+            />
           ) : (
-            <AlertCircle size={20} strokeWidth={2} style={{ flexShrink: 0, marginTop: 1 }} />
+            <AlertCircle
+              size={20}
+              strokeWidth={2}
+              style={{ flexShrink: 0, marginTop: 2, color: 'var(--by-color-error)' }}
+            />
           )}
           <div
             className="by-cluster"
             style={{ justifyContent: 'space-between', flex: 1, alignItems: 'center' }}
           >
             <div>
-              <strong>
+              <strong className="by-type-small" style={{ color: 'var(--by-text-primary)' }}>
                 {latestAttempt.passed
                   ? `Assessment passed — ${latestAttempt.scorePct}%`
                   : `Score: ${latestAttempt.scorePct}% (Need ${assessment.passingScorePct}% to pass)`}
               </strong>
-              <p className="by-type-caption" style={{ margin: '2px 0 0', color: 'inherit' }}>
+              <p className="by-type-caption by-text-muted" style={{ margin: '2px 0 0' }}>
                 {latestAttempt.passed
                   ? 'This assessment requirement is satisfied. Review explanations below.'
                   : attemptsLeft > 0
@@ -220,6 +247,7 @@ export const AssessmentLessonView: React.FC<AssessmentLessonViewProps> = ({
       )}
 
       <form
+        id={formId}
         onSubmit={handleSubmit}
         className="by-stack"
         style={{ ['--by-stack-gap' as string]: '16px' }}
@@ -338,7 +366,7 @@ export const AssessmentLessonView: React.FC<AssessmentLessonViewProps> = ({
           );
         })}
 
-        {!reviewMode && (
+        {!reviewMode && !hideInlineSubmit && (
           <div className="by-cluster" style={{ justifyContent: 'flex-end' }}>
             <Button type="submit" variant="primary" size="lg">
               Submit Assessment

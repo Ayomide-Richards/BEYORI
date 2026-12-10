@@ -130,12 +130,6 @@ export const AchievementsPage: React.FC = () => {
                         <Badge variant="lime" icon={<Award size={13} strokeWidth={2} />}>
                           Completion Certificate
                         </Badge>
-                        <code
-                          className="by-type-caption by-text-muted"
-                          style={{ fontFamily: 'var(--by-font-mono)' }}
-                        >
-                          {cert.referenceCode}
-                        </code>
                       </div>
 
                       <h3 className="by-type-h3">{cert.courseTitle}</h3>
@@ -280,18 +274,17 @@ export const AchievementsPage: React.FC = () => {
       >
         {selectedCert && (
           <div className="cert-preview">
-            <div className="cert-preview__accent-bar" aria-hidden="true" />
             <div className="by-cluster" style={{ justifyContent: 'space-between' }}>
               <BeyoriLogo variant="primary-dark" size="sm" showTagline />
               <Badge variant="forest">Verified Completion</Badge>
             </div>
 
-            <div className="by-stack" style={{ ['--by-stack-gap' as string]: '8px' }}>
+            <div className="cert-preview__center">
               <span className="by-type-eyebrow by-text-muted">Certificate of Completion</span>
               <p className="by-type-small by-text-muted" style={{ margin: 0 }}>
                 This certifies that
               </p>
-              <p className="by-type-h1" style={{ margin: 0 }}>
+              <p className="by-type-h1 cert-preview__name" style={{ margin: 0 }}>
                 {selectedCert.learnerName}
               </p>
               <p className="by-type-small by-text-muted" style={{ margin: '8px 0 0' }}>

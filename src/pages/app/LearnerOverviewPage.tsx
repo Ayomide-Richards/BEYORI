@@ -5,7 +5,6 @@ import {
   BookOpen,
   Clock,
   Compass,
-  Info,
   Layers,
   RotateCcw,
   Sparkles,
@@ -233,7 +232,12 @@ export const LearnerOverviewPage: React.FC = () => {
                   Pick up where you left off across your enrolled courses.
                 </p>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => navigate('/app/learning')}>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="overview-link-btn"
+                onClick={() => navigate('/app/learning')}
+              >
                 View My Learning
               </Button>
             </div>
@@ -265,8 +269,8 @@ export const LearnerOverviewPage: React.FC = () => {
 
                         <h3 className="by-type-h3">{course.title}</h3>
                         <p className="by-type-small by-text-muted" style={{ margin: 0 }}>
-                          Instructor: {course.instructor} · {metrics.completedRequiredLessons} of{' '}
-                          {metrics.requiredLessons} required lessons completed
+                          Instructor: {course.instructor} · {metrics.completedLessons} of{' '}
+                          {metrics.totalLessons} lessons completed
                         </p>
                       </div>
 
@@ -278,8 +282,11 @@ export const LearnerOverviewPage: React.FC = () => {
                         />
                         <div className="by-cluster" style={{ justifyContent: 'space-between' }}>
                           <span className="by-type-caption by-text-muted">
-                            {metrics.remainingLessons} required{' '}
-                            {metrics.remainingLessons === 1 ? 'lesson' : 'lessons'} remaining
+                            {Math.max(0, metrics.totalLessons - metrics.completedLessons)}{' '}
+                            {metrics.totalLessons - metrics.completedLessons === 1
+                              ? 'lesson'
+                              : 'lessons'}{' '}
+                            remaining
                           </span>
                           <Button
                             variant="primary"
@@ -368,7 +375,12 @@ export const LearnerOverviewPage: React.FC = () => {
                                 Next available:{' '}
                                 <Link
                                   to={`/courses/${metrics.nextRecommendedCourse.slug}`}
-                                  style={{ fontWeight: 600, color: 'var(--by-text-primary)' }}
+                                  style={{
+                                    fontWeight: 600,
+                                    color: 'var(--by-text-primary)',
+                                    textDecoration: 'underline',
+                                    textUnderlineOffset: '2px',
+                                  }}
                                 >
                                   {metrics.nextRecommendedCourse.title}
                                 </Link>
@@ -384,19 +396,6 @@ export const LearnerOverviewPage: React.FC = () => {
                       </CardBody>
                     </Card>
                   ))}
-
-                  <div className="page-rule-callout">
-                    <Info
-                      size={16}
-                      strokeWidth={1.75}
-                      style={{ color: 'var(--by-color-info)', flexShrink: 0, marginTop: 2 }}
-                      aria-hidden="true"
-                    />
-                    <span className="by-type-caption">
-                      Joining a learning path does not automatically enrol you in every course
-                      inside it—enrol in individual courses whenever you are ready.
-                    </span>
-                  </div>
                 </div>
               ) : (
                 <EmptyState
@@ -471,6 +470,8 @@ export const LearnerOverviewPage: React.FC = () => {
                 />
               )}
           </section>
+
+          <hr className="by-divider" />
         </>
       )}
 

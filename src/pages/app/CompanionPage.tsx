@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   RotateCcw,
@@ -59,14 +59,6 @@ export const CompanionPage: React.FC = () => {
   }, []);
 
   const hasConversation = messages.length > 0 || loading || Boolean(errorPrompt);
-
-  const groupedPrompts = useMemo(() => {
-    return {
-      discover: COMPANION_SUGGESTED_PROMPTS.filter((p) => p.category === 'Discover'),
-      understand: COMPANION_SUGGESTED_PROMPTS.filter((p) => p.category === 'Understand'),
-      progress: COMPANION_SUGGESTED_PROMPTS.filter((p) => p.category === 'Progress'),
-    };
-  }, []);
 
   useEffect(() => {
     window.requestAnimationFrame(() => {
@@ -192,67 +184,17 @@ export const CompanionPage: React.FC = () => {
               <div className="companion-prompts-section">
                 <span className="by-type-eyebrow by-text-muted">Try asking</span>
 
-                <div className="companion-prompt-groups">
-                  {/* Discover Group (3 prompts) */}
-                  <div className="companion-prompt-group">
-                    <span className="companion-prompt-group__label">Discover</span>
-                    <div className="companion-prompts-row companion-prompts-row--three">
-                      {groupedPrompts.discover.map((item) => (
-                        <button
-                          key={item.prompt}
-                          type="button"
-                          className="companion-prompt-card"
-                          onClick={() => sendPrompt(item.prompt)}
-                        >
-                          <span className="companion-prompt-card__text">{item.prompt}</span>
-                          <span className="companion-prompt-card__icon" aria-hidden="true">
-                            <ArrowUpRight size={15} strokeWidth={1.75} />
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Understand (2 prompts) + Progress (1 prompt) balanced row */}
-                  <div className="companion-prompt-split">
-                    <div className="companion-prompt-group">
-                      <span className="companion-prompt-group__label">Understand</span>
-                      <div className="companion-prompts-row companion-prompts-row--two">
-                        {groupedPrompts.understand.map((item) => (
-                          <button
-                            key={item.prompt}
-                            type="button"
-                            className="companion-prompt-card"
-                            onClick={() => sendPrompt(item.prompt)}
-                          >
-                            <span className="companion-prompt-card__text">{item.prompt}</span>
-                            <span className="companion-prompt-card__icon" aria-hidden="true">
-                              <ArrowUpRight size={15} strokeWidth={1.75} />
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="companion-prompt-group">
-                      <span className="companion-prompt-group__label">Progress</span>
-                      <div className="companion-prompts-row companion-prompts-row--one">
-                        {groupedPrompts.progress.map((item) => (
-                          <button
-                            key={item.prompt}
-                            type="button"
-                            className="companion-prompt-card"
-                            onClick={() => sendPrompt(item.prompt)}
-                          >
-                            <span className="companion-prompt-card__text">{item.prompt}</span>
-                            <span className="companion-prompt-card__icon" aria-hidden="true">
-                              <ArrowUpRight size={15} strokeWidth={1.75} />
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                <div className="companion-prompts-row companion-prompts-row--three">
+                  {COMPANION_SUGGESTED_PROMPTS.map((item) => (
+                    <button
+                      key={item.prompt}
+                      type="button"
+                      className="companion-prompt-card"
+                      onClick={() => sendPrompt(item.prompt)}
+                    >
+                      <span className="companion-prompt-card__text">{item.prompt}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
